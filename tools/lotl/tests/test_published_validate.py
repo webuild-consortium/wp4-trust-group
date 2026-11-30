@@ -32,7 +32,7 @@ ISSUE = (NOW - timedelta(days=1)).isoformat()
 NEXT_UPDATE = (NOW + timedelta(days=30)).isoformat()
 
 PID_XML = f"""<?xml version="1.0" encoding="UTF-8"?>
-<TrustedEntitiesList xmlns="http://uri.etsi.org/019602/v1#" Id="root-1">
+<ListOfTrustedEntities xmlns="http://uri.etsi.org/019602/v1#" Id="root-1" LOTETag="http://uri.etsi.org/019602/v1#tag">
   <ListAndSchemeInformation>
     <LoTEType>http://uri.etsi.org/19602/LoTEType/EUPIDProvidersList</LoTEType>
     <StatusDeterminationApproach>http://uri.etsi.org/19602/PIDProvidersList/StatusDetn/EU</StatusDeterminationApproach>
@@ -67,7 +67,7 @@ PID_XML = f"""<?xml version="1.0" encoding="UTF-8"?>
     </ds:SignedInfo>
     <ds:SignatureValue>abc</ds:SignatureValue>
   </ds:Signature>
-</TrustedEntitiesList>
+</ListOfTrustedEntities>
 """.encode()
 
 
@@ -174,7 +174,7 @@ def test_validate_entry_profile_pass_crypto_fail(
 def test_validate_entry_skips_crypto_when_unsigned(
     mock_fetch, sample_tl_entry: TLEntry
 ) -> None:
-    unsigned = PID_XML.split(b"<ds:Signature")[0] + b"</TrustedEntitiesList>"
+    unsigned = PID_XML.split(b"<ds:Signature")[0] + b"</ListOfTrustedEntities>"
     mock_fetch.return_value = (unsigned, "application/xml", None)
     sample_tl_entry.tl_url = "https://example.com/tl.xml"
     sample_tl_entry.tl_url_json = None
@@ -257,7 +257,7 @@ def test_format_published_report_groups_and_hints() -> None:
         size_bytes=9615,
         observed={
             "format": "xml",
-            "root": "TrustedEntitiesList",
+            "root": "ListOfTrustedEntities",
             "transforms": "http://www.w3.org/2002/06/xmldsig-filter2 -> "
             "http://www.w3.org/2001/10/xml-exc-c14n#",
         },
@@ -286,6 +286,31 @@ def test_format_report_local_errors() -> None:
     assert "FAIL  (local tl_entries files)" in text
     assert "Invalid JSON" in text
     assert "RESULT: FAILED" in text
+
+
+@patch("tools.lotl.published_validate.fetch_published")
+def test_json_binding_rejects_xml_at_tl_url_json(
+    mock_fetch, sample_tl_entry: TLEntry
+) -> None:
+    mock_fetch.return_value = (PID_XML, "application/xml", None)
+    sample_tl_entry.tl_url = "https://example.com/tl.json"
+    sample_tl_entry.tl_url_json = "https://example.com/tl.json"
+    sample_tl_entry.tl_url_xml = None
+    errors = validate_entry_publications(sample_tl_entry, verify_crypto=False)
+    assert any("tl_url_json must point to a JSON/JAdES" in e for e in errors)
+
+
+def test_json_binding_require_env(sample_tl_entry: TLEntry, monkeypatch) -> None:
+    monkeypatch.setenv("LOTL_REQUIRE_JSON_BINDING", "1")
+    sample_tl_entry.tl_url = "https://example.com/tl.xml"
+    sample_tl_entry.tl_url_json = None
+    sample_tl_entry.tl_url_xml = "https://example.com/tl.xml"
+    with patch(
+        "tools.lotl.published_validate.fetch_published",
+        return_value=(PID_XML, "application/xml", None),
+    ):
+        errors = validate_entry_publications(sample_tl_entry, verify_crypto=False)
+    assert any("JSON binding requires tl_url_json" in e for e in errors)
 
 
 def test_finding_title_and_hint() -> None:

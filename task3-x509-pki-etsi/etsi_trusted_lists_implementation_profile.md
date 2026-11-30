@@ -757,8 +757,10 @@ python -m jsonschema lote.json lote-schema.json
 - StatusStartingTime component **shall** be present
 - HistoricalInformationPeriod **shall** be present with value `65535`
 - Next update maximum: 6 months
-- Signature: Compact JAdES Baseline B (JSON) or XAdES Baseline B (XML)
+- Signature: Compact JAdES Baseline B (JSON) or XAdES Baseline B (XML). When XML is used, the document root **must** be `ListOfTrustedEntities` in namespace `http://uri.etsi.org/019602/v1#` with a non-empty `LOTETag` (ETSI `1960201` XSD); do not use outer `TrustedEntitiesList` as the root.
 - Service history uses X509SKI (not X509Certificate)
+
+> **LoTL vs participant LoTE.** The WP4-published **XML LoTL** (`list_of_trusted_lists.xml`) is a TS **119 612** list-of-pointers. Participant lists under Annex D/E/F/G/I are TS **119 602** LoTEs whose **normative** binding is JSON + JAdES. Pilot LoTL pointers may temporarily reference XML LoTE URLs; once a publisher exposes JSON/JAdES, set `tl_url_json` on the entry. Optional CI hard-gate: `LOTL_REQUIRE_JSON_BINDING=1`.
 
 ### 7.3.1 National EAA and QEAA Provider lists (TS 119 612)
 
@@ -798,7 +800,7 @@ For the EUDI Wallet ecosystem, the following extensions are used when configurin
 #### Key Requirements
 - Trust anchors correspond to Access CA material used to validate relying party access certificates.
 - Next update maximum: 6 months.
-- Signature: Compact JAdES Baseline B (JSON) or XAdES Baseline B (XML).
+- **Format / signature (normative):** Compact JAdES Baseline B on the **JSON** schema binding (TS 119 602 Annex F — JSON only).
 - Consumers must validate signature, URI consistency, and service status semantics according to Annex F profile rules.
 
 ### 7.6 WRPRC Providers List (TS 119 602, Annex G)
@@ -814,7 +816,7 @@ For the EUDI Wallet ecosystem, the following extensions are used when configurin
 #### Key Requirements
 - Trust anchors correspond to registration certificate provider material used to validate relying party registration certificates.
 - Next update maximum: 6 months.
-- Signature: Compact JAdES Baseline B (JSON) or XAdES Baseline B (XML).
+- **Format / signature (normative):** Compact JAdES Baseline B on the **JSON** schema binding (TS 119 602 Annex G — JSON only).
 - Consumers must validate signature, URI consistency, and service status semantics according to Annex G profile rules.
 
 ### 7.7 Registrars and Registers List (TS 119 602, Annex I)
@@ -830,7 +832,7 @@ For the EUDI Wallet ecosystem, the following extensions are used when configurin
 - Entries identify authoritative registrars and registers used for relying party registration and entitlement discovery.
 - `ebwoid-provider` in the WP4 LoTL pipeline maps to this profile and LoTE type URI.
 - Next update maximum: 6 months.
-- Signature: Compact JAdES Baseline B (JSON) or XAdES Baseline B (XML).
+- **Format / signature (normative):** Compact JAdES Baseline B on the **JSON** schema binding (TS 119 602 Annex I — JSON only).
 
 ## 8. Digital Signature Implementation
 
@@ -1073,7 +1075,7 @@ Use appropriate JAdES validation library (see section 12).
 - [ ] Service type URIs match Annex F (Issuance / Revocation)
 - [ ] Trust anchors are Access CA certificates used to validate Access Certificates
 - [ ] Next update is within 6 months
-- [ ] Signature is Compact JAdES Baseline B (JSON) or XAdES Baseline B (XML)
+- [ ] Signature is Compact JAdES Baseline B (JSON only per Annex F)
 
 #### WRPRC Providers List
 - [ ] LoTE type URI is `http://uri.etsi.org/19602/LoTEType/EUWRPRCProvidersList`
@@ -1082,7 +1084,7 @@ Use appropriate JAdES validation library (see section 12).
 - [ ] Service type URIs match Annex G (Issuance / Revocation)
 - [ ] Trust anchors are Registration Certificate Provider certificates used to validate registration certificates
 - [ ] Next update is within 6 months
-- [ ] Signature is Compact JAdES Baseline B (JSON) or XAdES Baseline B (XML)
+- [ ] Signature is Compact JAdES Baseline B (JSON only per Annex G)
 
 #### Registrars and Registers List (EBWOID)
 - [ ] LoTE type URI is `http://uri.etsi.org/19602/LoTEType/EURegistrarsAndRegistersList`
@@ -1091,7 +1093,7 @@ Use appropriate JAdES validation library (see section 12).
 - [ ] Service type URI is `http://uri.etsi.org/19602/SvcType/Register`
 - [ ] Entries identify authoritative registrars/registers used for relying-party registration and entitlement discovery
 - [ ] Next update is within 6 months
-- [ ] Signature is Compact JAdES Baseline B (JSON) or XAdES Baseline B (XML)
+- [ ] Signature is Compact JAdES Baseline B (JSON only per Annex I)
 
 ## Implementation Checklist
 
