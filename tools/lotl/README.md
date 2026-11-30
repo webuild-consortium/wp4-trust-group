@@ -4,6 +4,8 @@ List of Trusted Lists (LoTL) producer and validator for the WP4 Trust Infrastruc
 
 **JSON (LoTE) note:** the unsigned JSON from `json_generator.py` follows the ETSI TS 119 602-1 `1960201` JSON schema root shape (see [Task 3 implementation profile](../../task3-x509-pki-etsi/etsi_trusted_lists_implementation_profile.md)). Before signing, `produce` validates it with `lote_validate.py` using the vendored official ETSI full schema (`tools/lotl/schemas/1960201_json_schema.json`) plus semantic checks. `LOTE_JSON_SCHEMA` can override the schema path; the local subset schema remains a fallback.
 
+**Published participant LoTE XML:** `--validate-published` enforces TS 119 602 Annex A.2.1 structure (`ListOfTrustedEntities` root, non-empty `LOTETag`, `Name` as text) and runs the vendored `1960201_xsd_schema.xsd`. Annex D/E/F/G/I normative binding is JSON + JAdES; when a publisher sets `tl_url_json`, that URL must be JSON/JAdES. Optional hard gate for missing `tl_url_json`: `LOTL_REQUIRE_JSON_BINDING=1`.
+
 ## Quick Start
 
 ```bash
