@@ -36,12 +36,22 @@ jobs:
             exit 1
           fi
 
+      # Each list is signed by its own operator, so the LoTL signer anchor alone
+      # cannot validate them. Export a bundle: the pinned LoTL signer plus each
+      # list signer that its own list backs.
+      - name: Build anchor bundle
+        run: |
+          ./lol \
+            -lotl "${LOTL_BASE_URL}/list_of_trusted_lists.json" \
+            -anchors trust-anchors.pem \
+            -export-anchors bundle.pem
+
       - name: Check LoTL integrity
         run: |
           status=0
           ./lol \
             -lotl "${LOTL_BASE_URL}/list_of_trusted_lists.json" \
-            -anchors trust-anchors.pem \
+            -anchors bundle.pem \
             -json > lol-report.json || status=$?
           cat lol-report.json
           exit "${status}"
