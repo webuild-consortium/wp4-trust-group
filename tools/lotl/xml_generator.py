@@ -8,7 +8,7 @@ SchemeOperatorName, SchemeTerritory and MimeType.
 from datetime import datetime, timezone
 from typing import Any
 
-from lxml import etree  # nosec B410
+from lxml import etree
 
 from tools.lotl.json_generator import (
     _add_months_safe_utc,
