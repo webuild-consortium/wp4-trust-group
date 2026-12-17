@@ -2,10 +2,10 @@
 <TrustServiceStatusList xmlns="http://uri.etsi.org/02231/v2#" xmlns:tslx="http://uri.etsi.org/02231/v2/additionaltypes#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Id="lotl-1" TSLTag="http://uri.etsi.org/19612/TSLTag" xsi:schemaLocation="http://uri.etsi.org/02231/v2# https://forge.etsi.org/rep/esi/x19_612_trusted_lists/-/raw/v2.4.1/19612_xsd.xsd">
   <SchemeInformation>
     <TSLVersionIdentifier>6</TSLVersionIdentifier>
-    <TSLSequenceNumber>4</TSLSequenceNumber>
+    <TSLSequenceNumber>5</TSLSequenceNumber>
     <TSLType>http://uri.etsi.org/TrstSvc/TrustedList/TSLType/EUlistofthelists</TSLType>
     <SchemeOperatorName>
-      <Name xml:lang="en">WE BUILD WP4 Trust Group</Name>
+      <Name xml:lang="en">WP4 Trust Registry Group</Name>
     </SchemeOperatorName>
     <SchemeOperatorAddress>
       <PostalAddresses>
@@ -41,25 +41,103 @@
         <ServiceDigitalIdentities>
           <ServiceDigitalIdentity>
             <DigitalId>
-              <X509Certificate>MIIBoDCCAUagAwIBAgIUeQPc75dyOVwCJVf0X5gtsJ8tkbMwCgYIKoZIzj0EAwIwJjELMAkGA1UEBhMCU0UxFzAVBgNVBAoMDk5YRCBGb3VuZGF0aW9uMB4XDTI2MDkyMTA5NDgzOVoXDTI5MDkyMDA5NTMzOVowJjELMAkGA1UEBhMCU0UxFzAVBgNVBAoMDk5YRCBGb3VuZGF0aW9uMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQVTqk6oGWN4G15IcOeW27Pp4Akfu54kGaoT1JNNAJbnB7v3zZu1o/9/gHoyrN6Yyu9ww0dAUxsWPQFcq2/+U56NSMFAwDgYDVR0PAQH/BAQDAgbAMBEGA1UdJQQKMAgGBgQAkTcDADAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBQVww37whbwN3DMilF8pSAtQRgIsTAKBggqhkjOPQQDAgNIADBFAiBR4C7Tiv94JRayfJ19gggyj68PjdfOfHuCe0Y6B9GgJgIhAKIw81dJK5lGBZXM2d3FSfKAmYH1TpK3TEAjxeZenO4S</X509Certificate>
+              <X509Certificate>MIIDfzCCAySgAwIBAgIQGqlCGVNRMw3qe/kvJYgFijAKBggqhkjOPQQDAjCByzELMAkGA1UEBhMCTkwxDzANBgNVBAgTBkhlc3NlbjEPMA0GA1UEBxMGTGFuZ2VuMRcwFQYDVQQJEw5SaGVpbnN0cmFzc2UgNTEOMAwGA1UEERMFNjMyMjUxQTA/BgNVBAoTOFdFQlVJTEQgLSBXUCA0IC0gR3JvdXAgNSAtIFRydXN0IFJlZ2lzdHJ5IEluZnJhc3RydWN0dXJlMS4wLAYDVQQDEyVodHRwczovL3dlYnVpbGQtY29uc29ydGl1bS5naXRodWIuaW8vMB4XDTI2MDkxNDE0MTQ0OVoXDTI5MDMxOTIzNTk1OVowgcsxCzAJBgNVBAYTAk5MMQ8wDQYDVQQIEwZIZXNzZW4xDzANBgNVBAcTBkxhbmdlbjEXMBUGA1UECRMOUmhlaW5zdHJhc3NlIDUxDjAMBgNVBBETBTYzMjI1MUEwPwYDVQQKEzhXRUJVSUxEIC0gV1AgNCAtIEdyb3VwIDUgLSBUcnVzdCBSZWdpc3RyeSBJbmZyYXN0cnVjdHVyZTEuMCwGA1UEAxMlaHR0cHM6Ly93ZWJ1aWxkLWNvbnNvcnRpdW0uZ2l0aHViLmlvLzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABAWekpx1GFTQ0PfDDPumcKcHA0uqIaNl8zSPl/z03uCSJ4/wI39sqE7RpmcS4rxMi0QY0E2FdvQftnNNBNvGvOOjgecwgeQwDgYDVR0PAQH/BAQDAgGGMBEGA1UdJQQKMAgGBgQAkTcDADAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBSpQv83wqV6CRVRhP59hknSEGLzKzAfBgNVHSMEGDAWgBSpQv83wqV6CRVRhP59hknSEGLzKzBuBgNVHREEZzBlgQ9pbmZvQGlkdW5pb24uZXWGUmh0dHBzOi8vYXBpLndhbGxldC5pZHVuaW9uLmluZm8vYXBpL3YxL2lzc3Vlci8wMWEwYTA0NC1lNjM3LTc1OTItYjhmMC0yN2IxZWRiNDlkZmEwCgYIKoZIzj0EAwIDSQAwRgIhAMq/aqrG20Qqs/ad54y4nsvboQgUTZ6NNTUfsQq6VW++AiEAzgPICLBpFwGljRPC55JjE0ICBR+z/1wWOV+xweGL2MY=</X509Certificate>
             </DigitalId>
           </ServiceDigitalIdentity>
         </ServiceDigitalIdentities>
-        <TSLLocation>https://trustlist.nxd.foundation/trust-lists/NXD-TL-EAA.xml</TSLLocation>
+        <TSLLocation>https://tl-api.dev.idunion.info/api/v1/by5Cbf5O/etsi/tl.xml</TSLLocation>
         <AdditionalInformation>
           <OtherInformation>
-            <TSLType>http://uri.etsi.org/TrstSvc/TrustedList/TSLType/EUgeneric</TSLType>
+            <TSLType>http://uri.etsi.org/19602/LoTEType/EURegistrarsAndRegistersList</TSLType>
           </OtherInformation>
           <OtherInformation>
             <SchemeOperatorName>
-              <Name xml:lang="en">NXD Foundation</Name>
+              <Name xml:lang="en">IDunion SCE</Name>
             </SchemeOperatorName>
           </OtherInformation>
           <OtherInformation>
-            <SchemeTerritory>SE</SchemeTerritory>
+            <SchemeTerritory>DE</SchemeTerritory>
           </OtherInformation>
           <OtherInformation>
-            <tslx:MimeType>application/vnd.etsi.tsl+xml</tslx:MimeType>
+            <tslx:MimeType>application/xml</tslx:MimeType>
+          </OtherInformation>
+        </AdditionalInformation>
+      </OtherTSLPointer>
+      <OtherTSLPointer>
+        <ServiceDigitalIdentities>
+          <ServiceDigitalIdentity>
+            <DigitalId>
+              <X509Certificate>MIIDfjCCAyWgAwIBAgIRAIQ4dUuVCG/wO5cEIOlOd3gwCgYIKoZIzj0EAwIwgcsxCzAJBgNVBAYTAk5MMQ8wDQYDVQQIEwZIZXNzZW4xDzANBgNVBAcTBkxhbmdlbjEXMBUGA1UECRMOUmhlaW5zdHJhc3NlIDUxDjAMBgNVBBETBTYzMjI1MUEwPwYDVQQKEzhXRUJVSUxEIC0gV1AgNCAtIEdyb3VwIDUgLSBUcnVzdCBSZWdpc3RyeSBJbmZyYXN0cnVjdHVyZTEuMCwGA1UEAxMlaHR0cHM6Ly93ZWJ1aWxkLWNvbnNvcnRpdW0uZ2l0aHViLmlvLzAeFw0yNjA5MTQxNDA4NTZaFw0yOTAzMTkyMzU5NTlaMIHLMQswCQYDVQQGEwJOTDEPMA0GA1UECBMGSGVzc2VuMQ8wDQYDVQQHEwZMYW5nZW4xFzAVBgNVBAkTDlJoZWluc3RyYXNzZSA1MQ4wDAYDVQQREwU2MzIyNTFBMD8GA1UEChM4V0VCVUlMRCAtIFdQIDQgLSBHcm91cCA1IC0gVHJ1c3QgUmVnaXN0cnkgSW5mcmFzdHJ1Y3R1cmUxLjAsBgNVBAMTJWh0dHBzOi8vd2VidWlsZC1jb25zb3J0aXVtLmdpdGh1Yi5pby8wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQIb5pXB94ZwUR9s3gdkDSJkLarrbe56MbE2aAEewnxDFltLgeOa3VZ/Xfjp/VN0BFieZr4uAQ1sGy3ofK75fV+o4HnMIHkMA4GA1UdDwEB/wQEAwIBhjARBgNVHSUECjAIBgYEAJE3AwAwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUmDlDkavCSPT3OmyavvoikDMn1kAwHwYDVR0jBBgwFoAUmDlDkavCSPT3OmyavvoikDMn1kAwbgYDVR0RBGcwZYEPaW5mb0BpZHVuaW9uLmV1hlJodHRwczovL2FwaS53YWxsZXQuaWR1bmlvbi5pbmZvL2FwaS92MS9pc3N1ZXIvMDFhMGEwM2YtODM3NC03ZjIxLWJmOWQtMGJiZDU2ZjJiMDVjMAoGCCqGSM49BAMCA0cAMEQCIAMCG1j0Bkl97ycIdZeMEWOFex4WDslr4VB3me2z/guWAiAtNFy6httj9UGgFaEbpBAlRvbi+UBVhqYCKQ5/BVfbLw==</X509Certificate>
+            </DigitalId>
+          </ServiceDigitalIdentity>
+        </ServiceDigitalIdentities>
+        <TSLLocation>https://tl-api.dev.idunion.info/api/v1/OsVKoh6j/etsi/tl.xml</TSLLocation>
+        <AdditionalInformation>
+          <OtherInformation>
+            <TSLType>http://uri.etsi.org/19602/LoTEType/EUPubEAAProvidersList</TSLType>
+          </OtherInformation>
+          <OtherInformation>
+            <SchemeOperatorName>
+              <Name xml:lang="en">IDunion SCE</Name>
+            </SchemeOperatorName>
+          </OtherInformation>
+          <OtherInformation>
+            <SchemeTerritory>DE</SchemeTerritory>
+          </OtherInformation>
+          <OtherInformation>
+            <tslx:MimeType>application/xml</tslx:MimeType>
+          </OtherInformation>
+        </AdditionalInformation>
+      </OtherTSLPointer>
+      <OtherTSLPointer>
+        <ServiceDigitalIdentities>
+          <ServiceDigitalIdentity>
+            <DigitalId>
+              <X509Certificate>MIIDfTCCAySgAwIBAgIQVgCTdE3sftlTyh0Lt+P3AjAKBggqhkjOPQQDAjCByzELMAkGA1UEBhMCTkwxDzANBgNVBAgTBkhlc3NlbjEPMA0GA1UEBxMGTGFuZ2VuMRcwFQYDVQQJEw5SaGVpbnN0cmFzc2UgNTEOMAwGA1UEERMFNjMyMjUxQTA/BgNVBAoTOFdFQlVJTEQgLSBXUCA0IC0gR3JvdXAgNSAtIFRydXN0IFJlZ2lzdHJ5IEluZnJhc3RydWN0dXJlMS4wLAYDVQQDEyVodHRwczovL3dlYnVpbGQtY29uc29ydGl1bS5naXRodWIuaW8vMB4XDTI2MDkxNDE0MDI1MloXDTI5MDMxOTIzNTk1OVowgcsxCzAJBgNVBAYTAk5MMQ8wDQYDVQQIEwZIZXNzZW4xDzANBgNVBAcTBkxhbmdlbjEXMBUGA1UECRMOUmhlaW5zdHJhc3NlIDUxDjAMBgNVBBETBTYzMjI1MUEwPwYDVQQKEzhXRUJVSUxEIC0gV1AgNCAtIEdyb3VwIDUgLSBUcnVzdCBSZWdpc3RyeSBJbmZyYXN0cnVjdHVyZTEuMCwGA1UEAxMlaHR0cHM6Ly93ZWJ1aWxkLWNvbnNvcnRpdW0uZ2l0aHViLmlvLzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABBOLRTYj12pAoL8yi5fQ/yc9uW84IeUG5OrhzcaeOMHIcNhl9f7aBPKQ/1VO/KXAbEWK5JsOKUfAaqBo04SoGU2jgecwgeQwDgYDVR0PAQH/BAQDAgGGMBEGA1UdJQQKMAgGBgQAkTcDADAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBTcnpxJdKyjlksbTtVcNvXOvIISQzAfBgNVHSMEGDAWgBTcnpxJdKyjlksbTtVcNvXOvIISQzBuBgNVHREEZzBlgQ9pbmZvQGlkdW5pb24uZXWGUmh0dHBzOi8vYXBpLndhbGxldC5pZHVuaW9uLmluZm8vYXBpL3YxL2lzc3Vlci8wMWEwYTAzOS1mNDg1LTdiMTEtODRkYy1hZjZkZDRlN2ExM2QwCgYIKoZIzj0EAwIDRwAwRAIgFMCVLZyaGX6/jPYD6N0uI+CCDPi4ELf9xxf8yIXF6FYCIAqslmWb6fXF8HVFA83vpiGIBPou9wCvfiSEf1rUXXU8</X509Certificate>
+            </DigitalId>
+          </ServiceDigitalIdentity>
+        </ServiceDigitalIdentities>
+        <TSLLocation>https://tl-api.dev.idunion.info/api/v1/xPnOSuTc/etsi/tl.xml</TSLLocation>
+        <AdditionalInformation>
+          <OtherInformation>
+            <TSLType>http://uri.etsi.org/19602/LoTEType/EUPIDProvidersList</TSLType>
+          </OtherInformation>
+          <OtherInformation>
+            <SchemeOperatorName>
+              <Name xml:lang="en">IDunion SCE</Name>
+            </SchemeOperatorName>
+          </OtherInformation>
+          <OtherInformation>
+            <SchemeTerritory>DE</SchemeTerritory>
+          </OtherInformation>
+          <OtherInformation>
+            <tslx:MimeType>application/xml</tslx:MimeType>
+          </OtherInformation>
+        </AdditionalInformation>
+      </OtherTSLPointer>
+      <OtherTSLPointer>
+        <ServiceDigitalIdentities>
+          <ServiceDigitalIdentity>
+            <DigitalId>
+              <X509Certificate>MIIDfjCCAySgAwIBAgIQXA/3aVjCNd5CaCKjpAzjNTAKBggqhkjOPQQDAjCByzELMAkGA1UEBhMCTkwxDzANBgNVBAgTBkhlc3NlbjEPMA0GA1UEBxMGTGFuZ2VuMRcwFQYDVQQJEw5SaGVpbnN0cmFzc2UgNTEOMAwGA1UEERMFNjMyMjUxQTA/BgNVBAoTOFdFQlVJTEQgLSBXUCA0IC0gR3JvdXAgNSAtIFRydXN0IFJlZ2lzdHJ5IEluZnJhc3RydWN0dXJlMS4wLAYDVQQDEyVodHRwczovL3dlYnVpbGQtY29uc29ydGl1bS5naXRodWIuaW8vMB4XDTI2MDkxNDE0MDExMFoXDTI5MDMxOTIzNTk1OVowgcsxCzAJBgNVBAYTAk5MMQ8wDQYDVQQIEwZIZXNzZW4xDzANBgNVBAcTBkxhbmdlbjEXMBUGA1UECRMOUmhlaW5zdHJhc3NlIDUxDjAMBgNVBBETBTYzMjI1MUEwPwYDVQQKEzhXRUJVSUxEIC0gV1AgNCAtIEdyb3VwIDUgLSBUcnVzdCBSZWdpc3RyeSBJbmZyYXN0cnVjdHVyZTEuMCwGA1UEAxMlaHR0cHM6Ly93ZWJ1aWxkLWNvbnNvcnRpdW0uZ2l0aHViLmlvLzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABDFgsAhlmdPm6oe8X7y5q8wPZKPibGKlc0ghl8tPYe57HI3CSHJTGNogUEFSQyw6sndLK29LRwRblwECKA4bFAijgecwgeQwDgYDVR0PAQH/BAQDAgGGMBEGA1UdJQQKMAgGBgQAkTcDADAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBRROyqc7GUaZjlGAUp3VsodLYGLCTAfBgNVHSMEGDAWgBRROyqc7GUaZjlGAUp3VsodLYGLCTBuBgNVHREEZzBlgQ9pbmZvQGlkdW5pb24uZXWGUmh0dHBzOi8vYXBpLndhbGxldC5pZHVuaW9uLmluZm8vYXBpL3YxL2lzc3Vlci8wMWEwYTAzOC00YzA5LTdlN2YtOTdhOS1iNTU4YzFiYTVmMjIwCgYIKoZIzj0EAwIDSAAwRQIgdrFXRrG+DmCUaSHlQXPWv17TCEfCPYv/i/NvnNGYrbgCIQDoO7ZcVi3PunGIFRp86kN1Gi1ohWBxRnHyAXJl3RpYdw==</X509Certificate>
+            </DigitalId>
+          </ServiceDigitalIdentity>
+        </ServiceDigitalIdentities>
+        <TSLLocation>https://tl-api.dev.idunion.info/api/v1/8djrdSZa/etsi/tl.xml</TSLLocation>
+        <AdditionalInformation>
+          <OtherInformation>
+            <TSLType>http://uri.etsi.org/19602/LoTEType/EUWalletProvidersList</TSLType>
+          </OtherInformation>
+          <OtherInformation>
+            <SchemeOperatorName>
+              <Name xml:lang="en">IDunion SCE</Name>
+            </SchemeOperatorName>
+          </OtherInformation>
+          <OtherInformation>
+            <SchemeTerritory>DE</SchemeTerritory>
+          </OtherInformation>
+          <OtherInformation>
+            <tslx:MimeType>application/xml</tslx:MimeType>
           </OtherInformation>
         </AdditionalInformation>
       </OtherTSLPointer>
@@ -72,32 +150,6 @@
           </ServiceDigitalIdentity>
         </ServiceDigitalIdentities>
         <TSLLocation>https://tl-api.dev.idunion.info/api/v1/TwJYLuh0/etsi/tl.xml</TSLLocation>
-        <AdditionalInformation>
-          <OtherInformation>
-            <TSLType>http://uri.etsi.org/TrstSvc/TrustedList/TSLType/EUgeneric</TSLType>
-          </OtherInformation>
-          <OtherInformation>
-            <SchemeOperatorName>
-              <Name xml:lang="en">IDunion SCE</Name>
-            </SchemeOperatorName>
-          </OtherInformation>
-          <OtherInformation>
-            <SchemeTerritory>DE</SchemeTerritory>
-          </OtherInformation>
-          <OtherInformation>
-            <tslx:MimeType>application/vnd.etsi.tsl+xml</tslx:MimeType>
-          </OtherInformation>
-        </AdditionalInformation>
-      </OtherTSLPointer>
-      <OtherTSLPointer>
-        <ServiceDigitalIdentities>
-          <ServiceDigitalIdentity>
-            <DigitalId>
-              <X509Certificate>MIIC+jCCAqGgAwIBAgIRANKNu0CTFboRSSrzm+xgNmcwCgYIKoZIzj0EAwIwgYkxCzAJBgNVBAYTAkRFMQkwBwYDVQQIEwAxDzANBgNVBAcTBkxhbmdlbjEXMBUGA1UECRMOUmhlaW5zdHJhc3NlIDUxDjAMBgNVBBETBTYzMjI1MRQwEgYDVQQKEwtJRHVuaW9uIFNDRTEfMB0GA1UEAxMWaHR0cHM6Ly93d3cuaWR1bmlvbi5ldTAeFw0yNjEwMjAwODM4MTlaFw0yOTAzMTkyMzU5NTlaMIGJMQswCQYDVQQGEwJERTEJMAcGA1UECBMAMQ8wDQYDVQQHEwZMYW5nZW4xFzAVBgNVBAkTDlJoZWluc3RyYXNzZSA1MQ4wDAYDVQQREwU2MzIyNTEUMBIGA1UEChMLSUR1bmlvbiBTQ0UxHzAdBgNVBAMTFmh0dHBzOi8vd3d3LmlkdW5pb24uZXUwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASkx+KMeiWf3JJh0Kvh+kRMNYgGy8mHB1a08Sibbw6ZH9HpX9MdqWsj2v9NjLozpnm4/SH/iasDGObL2Rz72OlTo4HnMIHkMA4GA1UdDwEB/wQEAwIBhjARBgNVHSUECjAIBgYEAJE3AwAwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUiLzRqbp06YtSxkw7I4anV4sb86MwHwYDVR0jBBgwFoAUiLzRqbp06YtSxkw7I4anV4sb86MwbgYDVR0RBGcwZYEPaW5mb0BpZHVuaW9uLmV1hlJodHRwczovL2FwaS53YWxsZXQuaWR1bmlvbi5pbmZvL2FwaS92MS9pc3N1ZXIvMDFhMTU4NzEtODY0ZS03YzM2LTgwMzMtNDQxNTgyOGRlODBiMAoGCCqGSM49BAMCA0cAMEQCIFRQtuiy+JOPYAJRV/zq3P8gSb2+xVrTSQF18p+09Vc9AiBrA2IQ53++gi1a/LbTr8/HY4RNLYB6sSXBz99Hu4RPmw==</X509Certificate>
-            </DigitalId>
-          </ServiceDigitalIdentity>
-        </ServiceDigitalIdentities>
-        <TSLLocation>https://tl-api.dev.idunion.info/api/v1/jWhqW1bU/etsi/tl.xml</TSLLocation>
         <AdditionalInformation>
           <OtherInformation>
             <TSLType>http://uri.etsi.org/TrstSvc/TrustedList/TSLType/EUgeneric</TSLType>
@@ -145,11 +197,37 @@
         <ServiceDigitalIdentities>
           <ServiceDigitalIdentity>
             <DigitalId>
+              <X509Certificate>MIIC+jCCAqGgAwIBAgIRANKNu0CTFboRSSrzm+xgNmcwCgYIKoZIzj0EAwIwgYkxCzAJBgNVBAYTAkRFMQkwBwYDVQQIEwAxDzANBgNVBAcTBkxhbmdlbjEXMBUGA1UECRMOUmhlaW5zdHJhc3NlIDUxDjAMBgNVBBETBTYzMjI1MRQwEgYDVQQKEwtJRHVuaW9uIFNDRTEfMB0GA1UEAxMWaHR0cHM6Ly93d3cuaWR1bmlvbi5ldTAeFw0yNjEwMjAwODM4MTlaFw0yOTAzMTkyMzU5NTlaMIGJMQswCQYDVQQGEwJERTEJMAcGA1UECBMAMQ8wDQYDVQQHEwZMYW5nZW4xFzAVBgNVBAkTDlJoZWluc3RyYXNzZSA1MQ4wDAYDVQQREwU2MzIyNTEUMBIGA1UEChMLSUR1bmlvbiBTQ0UxHzAdBgNVBAMTFmh0dHBzOi8vd3d3LmlkdW5pb24uZXUwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASkx+KMeiWf3JJh0Kvh+kRMNYgGy8mHB1a08Sibbw6ZH9HpX9MdqWsj2v9NjLozpnm4/SH/iasDGObL2Rz72OlTo4HnMIHkMA4GA1UdDwEB/wQEAwIBhjARBgNVHSUECjAIBgYEAJE3AwAwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUiLzRqbp06YtSxkw7I4anV4sb86MwHwYDVR0jBBgwFoAUiLzRqbp06YtSxkw7I4anV4sb86MwbgYDVR0RBGcwZYEPaW5mb0BpZHVuaW9uLmV1hlJodHRwczovL2FwaS53YWxsZXQuaWR1bmlvbi5pbmZvL2FwaS92MS9pc3N1ZXIvMDFhMTU4NzEtODY0ZS03YzM2LTgwMzMtNDQxNTgyOGRlODBiMAoGCCqGSM49BAMCA0cAMEQCIFRQtuiy+JOPYAJRV/zq3P8gSb2+xVrTSQF18p+09Vc9AiBrA2IQ53++gi1a/LbTr8/HY4RNLYB6sSXBz99Hu4RPmw==</X509Certificate>
+            </DigitalId>
+          </ServiceDigitalIdentity>
+        </ServiceDigitalIdentities>
+        <TSLLocation>https://tl-api.dev.idunion.info/api/v1/jWhqW1bU/etsi/tl.xml</TSLLocation>
+        <AdditionalInformation>
+          <OtherInformation>
+            <TSLType>http://uri.etsi.org/TrstSvc/TrustedList/TSLType/EUgeneric</TSLType>
+          </OtherInformation>
+          <OtherInformation>
+            <SchemeOperatorName>
+              <Name xml:lang="en">IDunion SCE</Name>
+            </SchemeOperatorName>
+          </OtherInformation>
+          <OtherInformation>
+            <SchemeTerritory>DE</SchemeTerritory>
+          </OtherInformation>
+          <OtherInformation>
+            <tslx:MimeType>application/vnd.etsi.tsl+xml</tslx:MimeType>
+          </OtherInformation>
+        </AdditionalInformation>
+      </OtherTSLPointer>
+      <OtherTSLPointer>
+        <ServiceDigitalIdentities>
+          <ServiceDigitalIdentity>
+            <DigitalId>
               <X509Certificate>MIIBoDCCAUagAwIBAgIUeQPc75dyOVwCJVf0X5gtsJ8tkbMwCgYIKoZIzj0EAwIwJjELMAkGA1UEBhMCU0UxFzAVBgNVBAoMDk5YRCBGb3VuZGF0aW9uMB4XDTI2MDkyMTA5NDgzOVoXDTI5MDkyMDA5NTMzOVowJjELMAkGA1UEBhMCU0UxFzAVBgNVBAoMDk5YRCBGb3VuZGF0aW9uMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQVTqk6oGWN4G15IcOeW27Pp4Akfu54kGaoT1JNNAJbnB7v3zZu1o/9/gHoyrN6Yyu9ww0dAUxsWPQFcq2/+U56NSMFAwDgYDVR0PAQH/BAQDAgbAMBEGA1UdJQQKMAgGBgQAkTcDADAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBQVww37whbwN3DMilF8pSAtQRgIsTAKBggqhkjOPQQDAgNIADBFAiBR4C7Tiv94JRayfJ19gggyj68PjdfOfHuCe0Y6B9GgJgIhAKIw81dJK5lGBZXM2d3FSfKAmYH1TpK3TEAjxeZenO4S</X509Certificate>
             </DigitalId>
           </ServiceDigitalIdentity>
         </ServiceDigitalIdentities>
-        <TSLLocation>https://trustlist.nxd.foundation/trust-lists/NXD-TL-QEAA.xml</TSLLocation>
+        <TSLLocation>https://trustlist.nxd.foundation/trust-lists/NXD-TL-EAA.xml</TSLLocation>
         <AdditionalInformation>
           <OtherInformation>
             <TSLType>http://uri.etsi.org/TrstSvc/TrustedList/TSLType/EUgeneric</TSLType>
@@ -164,6 +242,32 @@
           </OtherInformation>
           <OtherInformation>
             <tslx:MimeType>application/vnd.etsi.tsl+xml</tslx:MimeType>
+          </OtherInformation>
+        </AdditionalInformation>
+      </OtherTSLPointer>
+      <OtherTSLPointer>
+        <ServiceDigitalIdentities>
+          <ServiceDigitalIdentity>
+            <DigitalId>
+              <X509Certificate>MIIDfjCCAySgAwIBAgIQRAL20BMQkFskig+t5XJgmDAKBggqhkjOPQQDAjCByzELMAkGA1UEBhMCTkwxDzANBgNVBAgTBkhlc3NlbjEPMA0GA1UEBxMGTGFuZ2VuMRcwFQYDVQQJEw5SaGVpbnN0cmFzc2UgNTEOMAwGA1UEERMFNjMyMjUxQTA/BgNVBAoTOFdFQlVJTEQgLSBXUCA0IC0gR3JvdXAgNSAtIFRydXN0IFJlZ2lzdHJ5IEluZnJhc3RydWN0dXJlMS4wLAYDVQQDEyVodHRwczovL3dlYnVpbGQtY29uc29ydGl1bS5naXRodWIuaW8vMB4XDTI2MDkxNDE0MDczNVoXDTI5MDMxOTIzNTk1OVowgcsxCzAJBgNVBAYTAk5MMQ8wDQYDVQQIEwZIZXNzZW4xDzANBgNVBAcTBkxhbmdlbjEXMBUGA1UECRMOUmhlaW5zdHJhc3NlIDUxDjAMBgNVBBETBTYzMjI1MUEwPwYDVQQKEzhXRUJVSUxEIC0gV1AgNCAtIEdyb3VwIDUgLSBUcnVzdCBSZWdpc3RyeSBJbmZyYXN0cnVjdHVyZTEuMCwGA1UEAxMlaHR0cHM6Ly93ZWJ1aWxkLWNvbnNvcnRpdW0uZ2l0aHViLmlvLzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABMdSOu3aq4Q7RYMAYTMxf2rkuqR2HMNXBmMaKagXqwWPB3a0EicH0KFACmqT1mvfGInOb62B+MPT83nGkMN2yoSjgecwgeQwDgYDVR0PAQH/BAQDAgGGMBEGA1UdJQQKMAgGBgQAkTcDADAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBRp9jiDJg2JDnzX4ZKv3waZ6LYAVjAfBgNVHSMEGDAWgBRp9jiDJg2JDnzX4ZKv3waZ6LYAVjBuBgNVHREEZzBlgQ9pbmZvQGlkdW5pb24uZXWGUmh0dHBzOi8vYXBpLndhbGxldC5pZHVuaW9uLmluZm8vYXBpL3YxL2lzc3Vlci8wMWEwYTAzZS00NWFkLTdjMjQtOTM5OS05M2Y0Y2E3MzEyNjkwCgYIKoZIzj0EAwIDSAAwRQIhAKlIRTuWT+K1SU2hA0w5PCDDhgsbyWrAt6J1gvcOcxsHAiAwrUu7Q8mZxYlhUZ72F4vfj6wRMI5qxY7TFJiWS50z0w==</X509Certificate>
+            </DigitalId>
+          </ServiceDigitalIdentity>
+        </ServiceDigitalIdentities>
+        <TSLLocation>https://tl-api.dev.idunion.info/api/v1/DblnEVuf/etsi/tl.xml</TSLLocation>
+        <AdditionalInformation>
+          <OtherInformation>
+            <TSLType>http://uri.etsi.org/19602/LoTEType/EUWRPRCProvidersList</TSLType>
+          </OtherInformation>
+          <OtherInformation>
+            <SchemeOperatorName>
+              <Name xml:lang="en">IDunion SCE</Name>
+            </SchemeOperatorName>
+          </OtherInformation>
+          <OtherInformation>
+            <SchemeTerritory>DE</SchemeTerritory>
+          </OtherInformation>
+          <OtherInformation>
+            <tslx:MimeType>application/xml</tslx:MimeType>
           </OtherInformation>
         </AdditionalInformation>
       </OtherTSLPointer>
@@ -223,25 +327,25 @@
         <ServiceDigitalIdentities>
           <ServiceDigitalIdentity>
             <DigitalId>
-              <X509Certificate>MIIDfTCCAySgAwIBAgIQVgCTdE3sftlTyh0Lt+P3AjAKBggqhkjOPQQDAjCByzELMAkGA1UEBhMCTkwxDzANBgNVBAgTBkhlc3NlbjEPMA0GA1UEBxMGTGFuZ2VuMRcwFQYDVQQJEw5SaGVpbnN0cmFzc2UgNTEOMAwGA1UEERMFNjMyMjUxQTA/BgNVBAoTOFdFQlVJTEQgLSBXUCA0IC0gR3JvdXAgNSAtIFRydXN0IFJlZ2lzdHJ5IEluZnJhc3RydWN0dXJlMS4wLAYDVQQDEyVodHRwczovL3dlYnVpbGQtY29uc29ydGl1bS5naXRodWIuaW8vMB4XDTI2MDkxNDE0MDI1MloXDTI5MDMxOTIzNTk1OVowgcsxCzAJBgNVBAYTAk5MMQ8wDQYDVQQIEwZIZXNzZW4xDzANBgNVBAcTBkxhbmdlbjEXMBUGA1UECRMOUmhlaW5zdHJhc3NlIDUxDjAMBgNVBBETBTYzMjI1MUEwPwYDVQQKEzhXRUJVSUxEIC0gV1AgNCAtIEdyb3VwIDUgLSBUcnVzdCBSZWdpc3RyeSBJbmZyYXN0cnVjdHVyZTEuMCwGA1UEAxMlaHR0cHM6Ly93ZWJ1aWxkLWNvbnNvcnRpdW0uZ2l0aHViLmlvLzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABBOLRTYj12pAoL8yi5fQ/yc9uW84IeUG5OrhzcaeOMHIcNhl9f7aBPKQ/1VO/KXAbEWK5JsOKUfAaqBo04SoGU2jgecwgeQwDgYDVR0PAQH/BAQDAgGGMBEGA1UdJQQKMAgGBgQAkTcDADAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBTcnpxJdKyjlksbTtVcNvXOvIISQzAfBgNVHSMEGDAWgBTcnpxJdKyjlksbTtVcNvXOvIISQzBuBgNVHREEZzBlgQ9pbmZvQGlkdW5pb24uZXWGUmh0dHBzOi8vYXBpLndhbGxldC5pZHVuaW9uLmluZm8vYXBpL3YxL2lzc3Vlci8wMWEwYTAzOS1mNDg1LTdiMTEtODRkYy1hZjZkZDRlN2ExM2QwCgYIKoZIzj0EAwIDRwAwRAIgFMCVLZyaGX6/jPYD6N0uI+CCDPi4ELf9xxf8yIXF6FYCIAqslmWb6fXF8HVFA83vpiGIBPou9wCvfiSEf1rUXXU8</X509Certificate>
+              <X509Certificate>MIIBoDCCAUagAwIBAgIUeQPc75dyOVwCJVf0X5gtsJ8tkbMwCgYIKoZIzj0EAwIwJjELMAkGA1UEBhMCU0UxFzAVBgNVBAoMDk5YRCBGb3VuZGF0aW9uMB4XDTI2MDkyMTA5NDgzOVoXDTI5MDkyMDA5NTMzOVowJjELMAkGA1UEBhMCU0UxFzAVBgNVBAoMDk5YRCBGb3VuZGF0aW9uMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQVTqk6oGWN4G15IcOeW27Pp4Akfu54kGaoT1JNNAJbnB7v3zZu1o/9/gHoyrN6Yyu9ww0dAUxsWPQFcq2/+U56NSMFAwDgYDVR0PAQH/BAQDAgbAMBEGA1UdJQQKMAgGBgQAkTcDADAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBQVww37whbwN3DMilF8pSAtQRgIsTAKBggqhkjOPQQDAgNIADBFAiBR4C7Tiv94JRayfJ19gggyj68PjdfOfHuCe0Y6B9GgJgIhAKIw81dJK5lGBZXM2d3FSfKAmYH1TpK3TEAjxeZenO4S</X509Certificate>
             </DigitalId>
           </ServiceDigitalIdentity>
         </ServiceDigitalIdentities>
-        <TSLLocation>https://tl-api.dev.idunion.info/api/v1/xPnOSuTc/etsi/tl.xml</TSLLocation>
+        <TSLLocation>https://trustlist.nxd.foundation/trust-lists/NXD-TL-QEAA.xml</TSLLocation>
         <AdditionalInformation>
           <OtherInformation>
-            <TSLType>http://uri.etsi.org/19602/LoTEType/EUPIDProvidersList</TSLType>
+            <TSLType>http://uri.etsi.org/TrstSvc/TrustedList/TSLType/EUgeneric</TSLType>
           </OtherInformation>
           <OtherInformation>
             <SchemeOperatorName>
-              <Name xml:lang="en">IDunion SCE</Name>
+              <Name xml:lang="en">NXD Foundation</Name>
             </SchemeOperatorName>
           </OtherInformation>
           <OtherInformation>
-            <SchemeTerritory>DE</SchemeTerritory>
+            <SchemeTerritory>SE</SchemeTerritory>
           </OtherInformation>
           <OtherInformation>
-            <tslx:MimeType>application/xml</tslx:MimeType>
+            <tslx:MimeType>application/vnd.etsi.tsl+xml</tslx:MimeType>
           </OtherInformation>
         </AdditionalInformation>
       </OtherTSLPointer>
@@ -271,120 +375,16 @@
           </OtherInformation>
         </AdditionalInformation>
       </OtherTSLPointer>
-      <OtherTSLPointer>
-        <ServiceDigitalIdentities>
-          <ServiceDigitalIdentity>
-            <DigitalId>
-              <X509Certificate>MIIDfjCCAySgAwIBAgIQXA/3aVjCNd5CaCKjpAzjNTAKBggqhkjOPQQDAjCByzELMAkGA1UEBhMCTkwxDzANBgNVBAgTBkhlc3NlbjEPMA0GA1UEBxMGTGFuZ2VuMRcwFQYDVQQJEw5SaGVpbnN0cmFzc2UgNTEOMAwGA1UEERMFNjMyMjUxQTA/BgNVBAoTOFdFQlVJTEQgLSBXUCA0IC0gR3JvdXAgNSAtIFRydXN0IFJlZ2lzdHJ5IEluZnJhc3RydWN0dXJlMS4wLAYDVQQDEyVodHRwczovL3dlYnVpbGQtY29uc29ydGl1bS5naXRodWIuaW8vMB4XDTI2MDkxNDE0MDExMFoXDTI5MDMxOTIzNTk1OVowgcsxCzAJBgNVBAYTAk5MMQ8wDQYDVQQIEwZIZXNzZW4xDzANBgNVBAcTBkxhbmdlbjEXMBUGA1UECRMOUmhlaW5zdHJhc3NlIDUxDjAMBgNVBBETBTYzMjI1MUEwPwYDVQQKEzhXRUJVSUxEIC0gV1AgNCAtIEdyb3VwIDUgLSBUcnVzdCBSZWdpc3RyeSBJbmZyYXN0cnVjdHVyZTEuMCwGA1UEAxMlaHR0cHM6Ly93ZWJ1aWxkLWNvbnNvcnRpdW0uZ2l0aHViLmlvLzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABDFgsAhlmdPm6oe8X7y5q8wPZKPibGKlc0ghl8tPYe57HI3CSHJTGNogUEFSQyw6sndLK29LRwRblwECKA4bFAijgecwgeQwDgYDVR0PAQH/BAQDAgGGMBEGA1UdJQQKMAgGBgQAkTcDADAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBRROyqc7GUaZjlGAUp3VsodLYGLCTAfBgNVHSMEGDAWgBRROyqc7GUaZjlGAUp3VsodLYGLCTBuBgNVHREEZzBlgQ9pbmZvQGlkdW5pb24uZXWGUmh0dHBzOi8vYXBpLndhbGxldC5pZHVuaW9uLmluZm8vYXBpL3YxL2lzc3Vlci8wMWEwYTAzOC00YzA5LTdlN2YtOTdhOS1iNTU4YzFiYTVmMjIwCgYIKoZIzj0EAwIDSAAwRQIgdrFXRrG+DmCUaSHlQXPWv17TCEfCPYv/i/NvnNGYrbgCIQDoO7ZcVi3PunGIFRp86kN1Gi1ohWBxRnHyAXJl3RpYdw==</X509Certificate>
-            </DigitalId>
-          </ServiceDigitalIdentity>
-        </ServiceDigitalIdentities>
-        <TSLLocation>https://tl-api.dev.idunion.info/api/v1/8djrdSZa/etsi/tl.xml</TSLLocation>
-        <AdditionalInformation>
-          <OtherInformation>
-            <TSLType>http://uri.etsi.org/19602/LoTEType/EUWalletProvidersList</TSLType>
-          </OtherInformation>
-          <OtherInformation>
-            <SchemeOperatorName>
-              <Name xml:lang="en">IDunion SCE</Name>
-            </SchemeOperatorName>
-          </OtherInformation>
-          <OtherInformation>
-            <SchemeTerritory>DE</SchemeTerritory>
-          </OtherInformation>
-          <OtherInformation>
-            <tslx:MimeType>application/xml</tslx:MimeType>
-          </OtherInformation>
-        </AdditionalInformation>
-      </OtherTSLPointer>
-      <OtherTSLPointer>
-        <ServiceDigitalIdentities>
-          <ServiceDigitalIdentity>
-            <DigitalId>
-              <X509Certificate>MIIDfjCCAySgAwIBAgIQRAL20BMQkFskig+t5XJgmDAKBggqhkjOPQQDAjCByzELMAkGA1UEBhMCTkwxDzANBgNVBAgTBkhlc3NlbjEPMA0GA1UEBxMGTGFuZ2VuMRcwFQYDVQQJEw5SaGVpbnN0cmFzc2UgNTEOMAwGA1UEERMFNjMyMjUxQTA/BgNVBAoTOFdFQlVJTEQgLSBXUCA0IC0gR3JvdXAgNSAtIFRydXN0IFJlZ2lzdHJ5IEluZnJhc3RydWN0dXJlMS4wLAYDVQQDEyVodHRwczovL3dlYnVpbGQtY29uc29ydGl1bS5naXRodWIuaW8vMB4XDTI2MDkxNDE0MDczNVoXDTI5MDMxOTIzNTk1OVowgcsxCzAJBgNVBAYTAk5MMQ8wDQYDVQQIEwZIZXNzZW4xDzANBgNVBAcTBkxhbmdlbjEXMBUGA1UECRMOUmhlaW5zdHJhc3NlIDUxDjAMBgNVBBETBTYzMjI1MUEwPwYDVQQKEzhXRUJVSUxEIC0gV1AgNCAtIEdyb3VwIDUgLSBUcnVzdCBSZWdpc3RyeSBJbmZyYXN0cnVjdHVyZTEuMCwGA1UEAxMlaHR0cHM6Ly93ZWJ1aWxkLWNvbnNvcnRpdW0uZ2l0aHViLmlvLzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABMdSOu3aq4Q7RYMAYTMxf2rkuqR2HMNXBmMaKagXqwWPB3a0EicH0KFACmqT1mvfGInOb62B+MPT83nGkMN2yoSjgecwgeQwDgYDVR0PAQH/BAQDAgGGMBEGA1UdJQQKMAgGBgQAkTcDADAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBRp9jiDJg2JDnzX4ZKv3waZ6LYAVjAfBgNVHSMEGDAWgBRp9jiDJg2JDnzX4ZKv3waZ6LYAVjBuBgNVHREEZzBlgQ9pbmZvQGlkdW5pb24uZXWGUmh0dHBzOi8vYXBpLndhbGxldC5pZHVuaW9uLmluZm8vYXBpL3YxL2lzc3Vlci8wMWEwYTAzZS00NWFkLTdjMjQtOTM5OS05M2Y0Y2E3MzEyNjkwCgYIKoZIzj0EAwIDSAAwRQIhAKlIRTuWT+K1SU2hA0w5PCDDhgsbyWrAt6J1gvcOcxsHAiAwrUu7Q8mZxYlhUZ72F4vfj6wRMI5qxY7TFJiWS50z0w==</X509Certificate>
-            </DigitalId>
-          </ServiceDigitalIdentity>
-        </ServiceDigitalIdentities>
-        <TSLLocation>https://tl-api.dev.idunion.info/api/v1/DblnEVuf/etsi/tl.xml</TSLLocation>
-        <AdditionalInformation>
-          <OtherInformation>
-            <TSLType>http://uri.etsi.org/19602/LoTEType/EUWRPRCProvidersList</TSLType>
-          </OtherInformation>
-          <OtherInformation>
-            <SchemeOperatorName>
-              <Name xml:lang="en">IDunion SCE</Name>
-            </SchemeOperatorName>
-          </OtherInformation>
-          <OtherInformation>
-            <SchemeTerritory>DE</SchemeTerritory>
-          </OtherInformation>
-          <OtherInformation>
-            <tslx:MimeType>application/xml</tslx:MimeType>
-          </OtherInformation>
-        </AdditionalInformation>
-      </OtherTSLPointer>
-      <OtherTSLPointer>
-        <ServiceDigitalIdentities>
-          <ServiceDigitalIdentity>
-            <DigitalId>
-              <X509Certificate>MIIDfjCCAyWgAwIBAgIRAIQ4dUuVCG/wO5cEIOlOd3gwCgYIKoZIzj0EAwIwgcsxCzAJBgNVBAYTAk5MMQ8wDQYDVQQIEwZIZXNzZW4xDzANBgNVBAcTBkxhbmdlbjEXMBUGA1UECRMOUmhlaW5zdHJhc3NlIDUxDjAMBgNVBBETBTYzMjI1MUEwPwYDVQQKEzhXRUJVSUxEIC0gV1AgNCAtIEdyb3VwIDUgLSBUcnVzdCBSZWdpc3RyeSBJbmZyYXN0cnVjdHVyZTEuMCwGA1UEAxMlaHR0cHM6Ly93ZWJ1aWxkLWNvbnNvcnRpdW0uZ2l0aHViLmlvLzAeFw0yNjA5MTQxNDA4NTZaFw0yOTAzMTkyMzU5NTlaMIHLMQswCQYDVQQGEwJOTDEPMA0GA1UECBMGSGVzc2VuMQ8wDQYDVQQHEwZMYW5nZW4xFzAVBgNVBAkTDlJoZWluc3RyYXNzZSA1MQ4wDAYDVQQREwU2MzIyNTFBMD8GA1UEChM4V0VCVUlMRCAtIFdQIDQgLSBHcm91cCA1IC0gVHJ1c3QgUmVnaXN0cnkgSW5mcmFzdHJ1Y3R1cmUxLjAsBgNVBAMTJWh0dHBzOi8vd2VidWlsZC1jb25zb3J0aXVtLmdpdGh1Yi5pby8wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQIb5pXB94ZwUR9s3gdkDSJkLarrbe56MbE2aAEewnxDFltLgeOa3VZ/Xfjp/VN0BFieZr4uAQ1sGy3ofK75fV+o4HnMIHkMA4GA1UdDwEB/wQEAwIBhjARBgNVHSUECjAIBgYEAJE3AwAwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUmDlDkavCSPT3OmyavvoikDMn1kAwHwYDVR0jBBgwFoAUmDlDkavCSPT3OmyavvoikDMn1kAwbgYDVR0RBGcwZYEPaW5mb0BpZHVuaW9uLmV1hlJodHRwczovL2FwaS53YWxsZXQuaWR1bmlvbi5pbmZvL2FwaS92MS9pc3N1ZXIvMDFhMGEwM2YtODM3NC03ZjIxLWJmOWQtMGJiZDU2ZjJiMDVjMAoGCCqGSM49BAMCA0cAMEQCIAMCG1j0Bkl97ycIdZeMEWOFex4WDslr4VB3me2z/guWAiAtNFy6httj9UGgFaEbpBAlRvbi+UBVhqYCKQ5/BVfbLw==</X509Certificate>
-            </DigitalId>
-          </ServiceDigitalIdentity>
-        </ServiceDigitalIdentities>
-        <TSLLocation>https://tl-api.dev.idunion.info/api/v1/OsVKoh6j/etsi/tl.xml</TSLLocation>
-        <AdditionalInformation>
-          <OtherInformation>
-            <TSLType>http://uri.etsi.org/19602/LoTEType/EUPubEAAProvidersList</TSLType>
-          </OtherInformation>
-          <OtherInformation>
-            <SchemeOperatorName>
-              <Name xml:lang="en">IDunion SCE</Name>
-            </SchemeOperatorName>
-          </OtherInformation>
-          <OtherInformation>
-            <SchemeTerritory>DE</SchemeTerritory>
-          </OtherInformation>
-          <OtherInformation>
-            <tslx:MimeType>application/xml</tslx:MimeType>
-          </OtherInformation>
-        </AdditionalInformation>
-      </OtherTSLPointer>
-      <OtherTSLPointer>
-        <ServiceDigitalIdentities>
-          <ServiceDigitalIdentity>
-            <DigitalId>
-              <X509Certificate>MIIDfzCCAySgAwIBAgIQGqlCGVNRMw3qe/kvJYgFijAKBggqhkjOPQQDAjCByzELMAkGA1UEBhMCTkwxDzANBgNVBAgTBkhlc3NlbjEPMA0GA1UEBxMGTGFuZ2VuMRcwFQYDVQQJEw5SaGVpbnN0cmFzc2UgNTEOMAwGA1UEERMFNjMyMjUxQTA/BgNVBAoTOFdFQlVJTEQgLSBXUCA0IC0gR3JvdXAgNSAtIFRydXN0IFJlZ2lzdHJ5IEluZnJhc3RydWN0dXJlMS4wLAYDVQQDEyVodHRwczovL3dlYnVpbGQtY29uc29ydGl1bS5naXRodWIuaW8vMB4XDTI2MDkxNDE0MTQ0OVoXDTI5MDMxOTIzNTk1OVowgcsxCzAJBgNVBAYTAk5MMQ8wDQYDVQQIEwZIZXNzZW4xDzANBgNVBAcTBkxhbmdlbjEXMBUGA1UECRMOUmhlaW5zdHJhc3NlIDUxDjAMBgNVBBETBTYzMjI1MUEwPwYDVQQKEzhXRUJVSUxEIC0gV1AgNCAtIEdyb3VwIDUgLSBUcnVzdCBSZWdpc3RyeSBJbmZyYXN0cnVjdHVyZTEuMCwGA1UEAxMlaHR0cHM6Ly93ZWJ1aWxkLWNvbnNvcnRpdW0uZ2l0aHViLmlvLzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABAWekpx1GFTQ0PfDDPumcKcHA0uqIaNl8zSPl/z03uCSJ4/wI39sqE7RpmcS4rxMi0QY0E2FdvQftnNNBNvGvOOjgecwgeQwDgYDVR0PAQH/BAQDAgGGMBEGA1UdJQQKMAgGBgQAkTcDADAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBSpQv83wqV6CRVRhP59hknSEGLzKzAfBgNVHSMEGDAWgBSpQv83wqV6CRVRhP59hknSEGLzKzBuBgNVHREEZzBlgQ9pbmZvQGlkdW5pb24uZXWGUmh0dHBzOi8vYXBpLndhbGxldC5pZHVuaW9uLmluZm8vYXBpL3YxL2lzc3Vlci8wMWEwYTA0NC1lNjM3LTc1OTItYjhmMC0yN2IxZWRiNDlkZmEwCgYIKoZIzj0EAwIDSQAwRgIhAMq/aqrG20Qqs/ad54y4nsvboQgUTZ6NNTUfsQq6VW++AiEAzgPICLBpFwGljRPC55JjE0ICBR+z/1wWOV+xweGL2MY=</X509Certificate>
-            </DigitalId>
-          </ServiceDigitalIdentity>
-        </ServiceDigitalIdentities>
-        <TSLLocation>https://tl-api.dev.idunion.info/api/v1/by5Cbf5O/etsi/tl.xml</TSLLocation>
-        <AdditionalInformation>
-          <OtherInformation>
-            <TSLType>http://uri.etsi.org/19602/LoTEType/EURegistrarsAndRegistersList</TSLType>
-          </OtherInformation>
-          <OtherInformation>
-            <SchemeOperatorName>
-              <Name xml:lang="en">IDunion SCE</Name>
-            </SchemeOperatorName>
-          </OtherInformation>
-          <OtherInformation>
-            <SchemeTerritory>DE</SchemeTerritory>
-          </OtherInformation>
-          <OtherInformation>
-            <tslx:MimeType>application/xml</tslx:MimeType>
-          </OtherInformation>
-        </AdditionalInformation>
-      </OtherTSLPointer>
     </PointersToOtherTSL>
-    <ListIssueDateTime>2026-12-17T08:32:45Z</ListIssueDateTime>
+    <ListIssueDateTime>2026-12-17T09:34:07Z</ListIssueDateTime>
     <NextUpdate>
-      <dateTime>2027-06-17T08:32:45Z</dateTime>
+      <dateTime>2027-06-17T09:34:07Z</dateTime>
     </NextUpdate>
     <DistributionPoints>
       <URI>https://webuild-consortium.github.io/wp4-trust-group/list_of_trusted_lists.xml</URI>
     </DistributionPoints>
   </SchemeInformation>
-<ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:xades="http://uri.etsi.org/01903/v1.3.2#" Id="SignXMLSignature4B815B4A"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256"/><ds:Reference URI="#lotl-1" Id="SignXMLReference4F0E632B"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>eFAi1aVrQHqr971iFIAjp9JzWMN/OYnTISCOP0+NPGI=</ds:DigestValue></ds:Reference><ds:Reference URI="#SignXMLSignature4B815B4A-SignedProperties10F1E14E" Type="http://uri.etsi.org/01903#SignedProperties"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>XUjsJ+F3RQENV6ZnJcjU/RBQ5fmPNF2pw+VnZUWqdtU=</ds:DigestValue></ds:Reference><ds:Reference URI="#SignXMLCertificateB94A8E4C"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>1WZaeNNkrbkcttvwoA1Nywik3Z/NPHz22tCyr368Ak0=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>1VRYmD11sqRIKw9QB0YTlSN63IoWkh4F8+zwE+yJNc5Slqq8+2KpGbNb3sx/OiKU03PguiC2iTSQrUm8suHyPQ==</ds:SignatureValue><ds:KeyInfo Id="SignXMLCertificateB94A8E4C"><ds:X509Data><ds:X509Certificate>MIIBsjCCAVmgAwIBAgITPvPF+X8GhViy0ozkLPO7+1YNITAKBggqhkjOPQQDAjAw
+<ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:xades="http://uri.etsi.org/01903/v1.3.2#" Id="SignXMLSignatureAE1C26FB"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256"/><ds:Reference URI="#lotl-1" Id="SignXMLReferenceED561728"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>3ZtOt99IroY8B/JMemIwCP9f5BaeQRB2WkH6IwpMkm0=</ds:DigestValue></ds:Reference><ds:Reference URI="#SignXMLSignatureAE1C26FB-SignedProperties99E52BB4" Type="http://uri.etsi.org/01903#SignedProperties"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>asB7ib8lbM23jrC09Z2YoyN2BaFSpkxZ8Fn+PqRlq0w=</ds:DigestValue></ds:Reference><ds:Reference URI="#SignXMLCertificate06CCF434"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>6ZlE3bn8XN2OpeZiJTRUph4UGyC0KUX8J1LciKaXHeQ=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>VMXDQlHUb7fSTq5ImyzTF2sev0qT5WQ9VeMYRbKDKNMRF0mDdo2swlUCrU7qvdmOBmloK9fN5qk1iC/0rzNnQQ==</ds:SignatureValue><ds:KeyInfo Id="SignXMLCertificate06CCF434"><ds:X509Data><ds:X509Certificate>MIIBsjCCAVmgAwIBAgITPvPF+X8GhViy0ozkLPO7+1YNITAKBggqhkjOPQQDAjAw
 MQswCQYDVQQGEwJFVTEhMB8GA1UECgwYV1A0IFRydXN0IFJlZ2lzdHJ5IEdyb3Vw
 MB4XDTI2MDMyMDEzMjgyNVoXDTI5MDMxOTEzMjgyNVowMDELMAkGA1UEBhMCRVUx
 ITAfBgNVBAoMGFdQNCBUcnVzdCBSZWdpc3RyeSBHcm91cDBZMBMGByqGSM49AgEG
@@ -394,4 +394,4 @@ wDARBgNVHSUECjAIBgYEAJE3AwAwDAYDVR0TAQH/BAIwADAdBgNVHQ4EFgQUh78b
 CQwjCQICwxtn6FHEQAktn7YwCgYIKoZIzj0EAwIDRwAwRAIgfbkN22wQzj8kfoAg
 vYk1u86n/jHDB1FEXJA7aH4VuRECIHulljT498YiqnCgRU7UlRXSF/MpC02r1V1D
 jAue5lYF
-</ds:X509Certificate></ds:X509Data></ds:KeyInfo><ds:Object><xades:QualifyingProperties Target="#SignXMLSignature4B815B4A"><xades:SignedProperties Id="SignXMLSignature4B815B4A-SignedProperties10F1E14E"><xades:SignedSignatureProperties><xades:SigningTime>2026-12-17T08:32:46Z</xades:SigningTime><xades:SigningCertificateV2><xades:Cert><xades:CertDigest><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>M5dT2K7ZuZ/rwTzBXIfh6JLjkaDf+xvTrIINcyGeOOE=</ds:DigestValue></xades:CertDigest></xades:Cert></xades:SigningCertificateV2></xades:SignedSignatureProperties><xades:SignedDataObjectProperties><xades:DataObjectFormat ObjectReference="#SignXMLReference4F0E632B"><xades:Description>ETSI TS 119 612 trusted list</xades:Description><xades:MimeType>application/vnd.etsi.tsl+xml</xades:MimeType></xades:DataObjectFormat></xades:SignedDataObjectProperties></xades:SignedProperties></xades:QualifyingProperties></ds:Object></ds:Signature></TrustServiceStatusList>
+</ds:X509Certificate></ds:X509Data></ds:KeyInfo><ds:Object><xades:QualifyingProperties Target="#SignXMLSignatureAE1C26FB"><xades:SignedProperties Id="SignXMLSignatureAE1C26FB-SignedProperties99E52BB4"><xades:SignedSignatureProperties><xades:SigningTime>2026-12-17T09:34:07Z</xades:SigningTime><xades:SigningCertificateV2><xades:Cert><xades:CertDigest><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>M5dT2K7ZuZ/rwTzBXIfh6JLjkaDf+xvTrIINcyGeOOE=</ds:DigestValue></xades:CertDigest></xades:Cert></xades:SigningCertificateV2></xades:SignedSignatureProperties><xades:SignedDataObjectProperties><xades:DataObjectFormat ObjectReference="#SignXMLReferenceED561728"><xades:Description>ETSI TS 119 612 trusted list</xades:Description><xades:MimeType>application/vnd.etsi.tsl+xml</xades:MimeType></xades:DataObjectFormat></xades:SignedDataObjectProperties></xades:SignedProperties></xades:QualifyingProperties></ds:Object></ds:Signature></TrustServiceStatusList>
