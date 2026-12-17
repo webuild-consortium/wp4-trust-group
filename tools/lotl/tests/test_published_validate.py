@@ -35,10 +35,18 @@ PID_XML = f"""<?xml version="1.0" encoding="UTF-8"?>
 <ListOfTrustedEntities xmlns="http://uri.etsi.org/019602/v1#" Id="root-1" LOTETag="http://uri.etsi.org/019602/v1#tag">
   <ListAndSchemeInformation>
     <LoTEType>http://uri.etsi.org/19602/LoTEType/EUPIDProvidersList</LoTEType>
+    <SchemeInformationURI>
+      <URI xml:lang="en">https://example.com/scheme-info</URI>
+    </SchemeInformationURI>
     <StatusDeterminationApproach>http://uri.etsi.org/19602/PIDProvidersList/StatusDetn/EU</StatusDeterminationApproach>
     <SchemeTypeCommunityRules>
       <URI>http://uri.etsi.org/19602/PIDProviders/schemerules/EU</URI>
     </SchemeTypeCommunityRules>
+    <PointersToOtherLoTE>
+      <OtherLoTEPointer>
+        <LoTELocation>https://example.com/tl.xml</LoTELocation>
+      </OtherLoTEPointer>
+    </PointersToOtherLoTE>
     <ListIssueDateTime>{ISSUE}</ListIssueDateTime>
     <NextUpdate><dateTime>{NEXT_UPDATE}</dateTime></NextUpdate>
   </ListAndSchemeInformation>
@@ -360,6 +368,9 @@ def test_json_crypto_verify_path(
         "LoTE": {
             "ListAndSchemeInformation": {
                 "LoTEType": "http://uri.etsi.org/19602/LoTEType/EUPIDProvidersList",
+                "SchemeInformationURI": [
+                    {"lang": "en", "uriValue": "https://example.com/scheme-info"}
+                ],
                 "StatusDeterminationApproach": (
                     "http://uri.etsi.org/19602/PIDProvidersList/StatusDetn/EU"
                 ),
@@ -368,6 +379,9 @@ def test_json_crypto_verify_path(
                         "lang": "en",
                         "uriValue": "http://uri.etsi.org/19602/PIDProviders/schemerules/EU",
                     }
+                ],
+                "PointersToOtherLoTE": [
+                    {"LoTELocation": "https://example.com/tl.json"}
                 ],
                 "ListIssueDateTime": ISSUE,
                 "NextUpdate": (NOW - timedelta(hours=1)).isoformat() if expired else NEXT_UPDATE,

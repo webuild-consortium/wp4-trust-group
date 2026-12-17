@@ -64,6 +64,8 @@ def _xml(
     c14n: str = C14N,
     lote_tag: str | None = "http://uri.etsi.org/019602/v1#tag",
     name_wrapper: bool = False,
+    scheme_info_uri: str | None = "https://example.com/scheme-info",
+    self_pointer_url: str | None = "https://example.com/tl.xml",
 ) -> bytes:
     now = datetime.now(timezone.utc)
     if issue is None:
@@ -81,6 +83,19 @@ def _xml(
     )
     status_xml = f"<ServiceStatus>{status}</ServiceStatus>" if status else ""
     tsl_xml = f"<TSLType>{tsl_type}</TSLType>" if tsl_type else ""
+    scheme_uri_xml = (
+        f"<SchemeInformationURI><URI xml:lang=\"en\">{scheme_info_uri}</URI>"
+        f"</SchemeInformationURI>"
+        if scheme_info_uri is not None
+        else ""
+    )
+    pointers_xml = (
+        "<PointersToOtherLoTE>"
+        f"<OtherLoTEPointer><LoTELocation>{self_pointer_url}</LoTELocation>"
+        "</OtherLoTEPointer></PointersToOtherLoTE>"
+        if self_pointer_url is not None
+        else ""
+    )
     entity_xml = ""
     if entity:
         entity_xml = f"""
@@ -132,10 +147,12 @@ def _xml(
   <ListAndSchemeInformation>
     {lote_xml}{tsl_xml}
     {scheme_name}
+    {scheme_uri_xml}
     <StatusDeterminationApproach>{detn}</StatusDeterminationApproach>
     <SchemeTypeCommunityRules>
       <URI>{rules}</URI>
     </SchemeTypeCommunityRules>
+    {pointers_xml}
     {hip_xml}
     <ListIssueDateTime>{issue}</ListIssueDateTime>
     <NextUpdate><dateTime>{nxt}</dateTime></NextUpdate>
@@ -162,6 +179,48 @@ def test_wrong_lote_xml_root_is_rejected() -> None:
 def test_empty_lote_tag_is_rejected() -> None:
     errors = validate_xml_list(_xml(lote_tag=""), tl_type="pid-provider")
     assert any("LOTETag" in e for e in errors)
+
+
+def test_placeholder_lote_tag_is_rejected() -> None:
+    errors = validate_xml_list(
+        _xml(lote_tag="http://uri.etsi.org/19602/LoTETag"),
+        tl_type="pid-provider",
+    )
+    assert any("list-specific URI" in e for e in errors)
+
+
+def test_missing_self_pointer_is_rejected() -> None:
+    errors = validate_xml_list(
+        _xml(self_pointer_url=None),
+        tl_type="pid-provider",
+    )
+    assert any("PointersToOtherLoTE" in e for e in errors)
+
+
+def test_self_pointer_must_match_publication_url() -> None:
+    errors = validate_xml_list(
+        _xml(self_pointer_url="https://example.com/other.xml"),
+        tl_type="pid-provider",
+        publication_url="https://example.com/tl.xml",
+    )
+    assert any("matches the publication URL" in e for e in errors)
+
+
+def test_self_pointer_matching_publication_url_passes() -> None:
+    errors = validate_xml_list(
+        _xml(self_pointer_url="https://example.com/tl.xml"),
+        tl_type="pid-provider",
+        publication_url="https://example.com/tl.xml",
+    )
+    assert not any("PointersToOtherLoTE" in e for e in errors)
+
+
+def test_missing_scheme_information_uri_is_rejected() -> None:
+    errors = validate_xml_list(
+        _xml(scheme_info_uri=None),
+        tl_type="pid-provider",
+    )
+    assert any("SchemeInformationURI" in e for e in errors)
 
 
 def test_name_element_children_are_rejected() -> None:
@@ -419,7 +478,11 @@ def test_validate_published_document_unknown() -> None:
 def test_validate_published_document_routes_xml_and_json() -> None:
     # Profile-only checks pass on the minimal fixture; published path also runs XSD.
     assert validate_xml_list(_xml(), tl_type="pid-provider") == []
-    xml_errs = validate_published_document(_xml(), tl_type="pid-provider", url="https://x/tl.xml")
+    xml_errs = validate_published_document(
+        _xml(self_pointer_url="https://x/tl.xml"),
+        tl_type="pid-provider",
+        url="https://x/tl.xml",
+    )
     assert any("LoTE XSD:" in e for e in xml_errs)
     json_errs = validate_published_document(
         b"not-json",
@@ -441,6 +504,8 @@ def _lote_json(
     issue: str | None = None,
     nxt: str | None = None,
     entities: bool = True,
+    scheme_info_uri: str | None = "https://example.com/scheme-info",
+    self_pointer_url: str | None = "https://example.com/tl.json",
 ) -> dict:
     now = datetime.now(timezone.utc)
     if issue is None:
@@ -457,6 +522,12 @@ def _lote_json(
         "ListIssueDateTime": issue,
         "NextUpdate": nxt,
     }
+    if scheme_info_uri is not None:
+        lasi["SchemeInformationURI"] = [
+            {"lang": "en", "uriValue": scheme_info_uri}
+        ]
+    if self_pointer_url is not None:
+        lasi["PointersToOtherLoTE"] = [{"LoTELocation": self_pointer_url}]
     if hip is not None:
         lasi["HistoricalInformationPeriod"] = hip
     lote: dict = {"ListAndSchemeInformation": lasi}
