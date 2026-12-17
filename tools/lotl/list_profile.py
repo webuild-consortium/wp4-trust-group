@@ -27,14 +27,8 @@ from tools.lotl.settings import (
 )
 from tools.lotl.xml_safe import safe_fromstring
 
-# Placeholder LOTETag values observed on IDunion LoTEs (#165) — not list-specific.
-PLACEHOLDER_LOTETAG_URIS = frozenset(
-    {
-        "http://uri.etsi.org/19602/LoTETag",
-        "http://uri.etsi.org/019602/LoTETag",
-        "http://uri.etsi.org/019602/v1#LoTETag",
-    }
-)
+# TS 119 602 Table H.1: "The PointersToOtherLoTE component shall not be present."
+NO_SELF_POINTER_TL_TYPES = frozenset({"pub-eaa-provider"})
 
 ENVELOPED_SIGNATURE_URI = "http://www.w3.org/2000/09/xmldsig#enveloped-signature"
 EXCLUSIVE_C14N_URI = "http://www.w3.org/2001/10/xml-exc-c14n#"
@@ -525,16 +519,6 @@ def _normalize_publication_url(url: str) -> str:
     return urlunsplit((parts.scheme.lower(), parts.netloc.lower(), path, "", ""))
 
 
-def _is_placeholder_lote_tag(lote_tag: str) -> bool:
-    tag = (lote_tag or "").strip()
-    if not tag:
-        return False
-    if tag in PLACEHOLDER_LOTETAG_URIS:
-        return True
-    # Generic serializer default: …/LoTETag with no list-specific segment.
-    return tag.rstrip("/").endswith("/LoTETag")
-
-
 def _lote_locations_xml(root: etree._Element) -> list[str]:
     locations: list[str] = []
     for el in root.iter():
@@ -565,28 +549,26 @@ def _scheme_information_uris_xml(root: etree._Element) -> list[str]:
 
 def _check_lote_publication_fields(
     *,
-    lote_tag: str | None,
+    tl_type: str,
     scheme_information_uris: list[str],
     lote_locations: list[str],
     publication_url: str = "",
 ) -> list[str]:
-    """WP4 profile gates for #165: LOTETag quality, SchemeInformationURI, self-pointer."""
+    """WP4 profile gates for #165: SchemeInformationURI and self-pointer."""
     errors: list[str] = []
-    if lote_tag is not None:
-        tag = str(lote_tag).strip()
-        if tag and _is_placeholder_lote_tag(tag):
-            errors.append(
-                "ListOfTrustedEntities/@LOTETag must be a list-specific URI, "
-                f"not a placeholder ({tag!r})"
-            )
-
     if not scheme_information_uris:
         errors.append(
             "SchemeInformationURI must contain at least one non-empty URI "
             "(TS 119 602 clause 6.3.7)"
         )
 
-    if not lote_locations:
+    if tl_type in NO_SELF_POINTER_TL_TYPES:
+        if lote_locations:
+            errors.append(
+                "PointersToOtherLoTE must not be present in a Pub-EAA providers "
+                "list (TS 119 602 Table H.1)"
+            )
+    elif not lote_locations:
         errors.append(
             "PointersToOtherLoTE must include a self-pointer with LoTELocation "
             "(TS 119 602 clause 6.3.13; required by WP4 profile / issue #165)"
@@ -604,7 +586,7 @@ def _check_lote_publication_fields(
 
 
 def _validate_lote_xml_structure(
-    root: etree._Element, *, publication_url: str = ""
+    root: etree._Element, *, tl_type: str, publication_url: str = ""
 ) -> list[str]:
     """TS 119 602 Annex A.2.1 structural checks beyond URI/profile tables."""
     errors: list[str] = []
@@ -640,7 +622,7 @@ def _validate_lote_xml_structure(
 
     errors.extend(
         _check_lote_publication_fields(
-            lote_tag=lote_tag,
+            tl_type=tl_type,
             scheme_information_uris=_scheme_information_uris_xml(root),
             lote_locations=_lote_locations_xml(root),
             publication_url=publication_url,
@@ -662,7 +644,9 @@ def validate_xml_list(
     root_local = _local_name(root.tag)
     if tl_type not in TS_119_612_TL_TYPES:
         errors.extend(
-            _validate_lote_xml_structure(root, publication_url=publication_url)
+            _validate_lote_xml_structure(
+                root, tl_type=tl_type, publication_url=publication_url
+            )
         )
     lote_type = _first_text(root, "LoTEType")
     tsl_type = _first_text(root, "TSLType")
@@ -861,10 +845,9 @@ def validate_json_list(
         else ""
     )
 
-    # LOTETag is XML-only; JSON path still requires SchemeInformationURI + self-pointer.
     errors.extend(
         _check_lote_publication_fields(
-            lote_tag=None,
+            tl_type=tl_type,
             scheme_information_uris=_scheme_information_uris_json(lasi),
             lote_locations=_lote_locations_json(lasi),
             publication_url=publication_url,
