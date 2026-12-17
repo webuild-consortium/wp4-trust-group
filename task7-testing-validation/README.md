@@ -84,6 +84,19 @@ The Inspector produces human-readable and machine-readable findings. It does not
 - API documentation: <https://trust-inspector.credimi.io/docs>
 - Source: <https://github.com/ForkbombEu/eudi-trust-inspector>
 
+### WP4 LoTL/LoTE signature checks (CI)
+
+For WE BUILD pilot lists, treat these as complementary rather than interchangeable:
+
+| Layer | Where | What it covers |
+|-------|-------|----------------|
+| Profile / schema / pointers | `python -m tools.lotl --validate-published` (`lotl-ci.yml`) | TS 119 602 structure, XSD, `LOTETag`, self-pointer, transforms, crypto against each entry’s `trust_anchor` |
+| Published LoTL integrity | SUNET `lol` (`lotl-check.yml`) | LoTL integrity plus pointer/export anchors with a SHA256-pinned LoTL signing cert |
+| DSS Simple Report | EU DSS (`tools/dss-validate`, `lotl-dss.yml`) | Independent XAdES/JAdES indication (`TOTAL_PASSED`) using the **same PEM trust anchors** |
+| Trust Inspector | Credimi Extra (above) | Broader evidence-oriented audit UI; not a production trust decision |
+
+Pilot LoTEs/LoTL are **not** signed under the EU OJ Trusted List. Running DSS with default EU TSL loading will typically yield `INDETERMINATE` (unknown trust) even when the signature is cryptographically valid. The WP4 DSS job therefore loads only the pinned LoTL cert and participant `trust_anchor` PEMs and does not download the OJ LOTL. See [`tools/dss-validate/README.md`](../tools/dss-validate/README.md).
+
 ### TL/LoTE Catalogue and Onboarding
 
 [TL/LoTE Catalogue and Onboarding](https://lote.credimi.io/) supports participants implementing publication, discovery, ingestion, signature handling and actor resolution for EUDI Lists of Trusted Entities and Trusted Lists.

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from lxml import etree  # nosec B410
+from lxml import etree
 
 from tools.lotl.lotl_profile import (
     electronic_address_errors,

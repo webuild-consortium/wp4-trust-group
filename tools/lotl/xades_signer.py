@@ -10,7 +10,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Union
 
-from lxml import etree  # nosec B410
+from lxml import etree
 from signxml.exceptions import InvalidSignature
 from signxml.xades import (
     XAdESDataObjectFormat,

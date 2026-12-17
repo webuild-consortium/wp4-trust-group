@@ -15,7 +15,7 @@ from calendar import monthrange
 from datetime import datetime, timezone
 from typing import Any
 
-from lxml import etree  # nosec B410
+from lxml import etree
 
 from tools.lotl.settings import (
     NS_LOTE,
