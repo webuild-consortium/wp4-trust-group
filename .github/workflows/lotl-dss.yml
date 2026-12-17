@@ -1,0 +1,96 @@
+name: LoTL DSS validate
+
+# Optional independent second opinion (EU DSS) on published LoTL/LoTE signatures.
+# Uses pilot PEM trust anchors — not the EU OJ LOTL. Keep continue-on-error until stable.
+
+on:
+  schedule:
+    - cron: "30 */4 * * *" # offset from lotl-check
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LOTL_BASE_URL: https://webuild-consortium.github.io/wp4-trust-group
+  # Pinned so a tampered published cert fails the check; update on signing cert rotation.
+  LOTL_SIGNING_CERT_SHA256: 339753D8AED9B99FEBC13CC15C87E1E892E391A0DFFB1BD3AC820D73219E38E1
+  DSS_REQUIRE_INDICATION: TOTAL_PASSED
+
+jobs:
+  dss-validate:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+          cache-dependency-path: tools/dss-validate/pom.xml
+
+      - name: Build dss-validate
+        working-directory: tools/dss-validate
+        run: mvn -B -DskipTests package
+
+      - name: Fetch LoTL and pin signing cert
+        run: |
+          mkdir -p dss-work/reports
+          curl -fsSL -o dss-work/lotl-signing-cert.pem "${LOTL_BASE_URL}/lotl-signing-cert.pem"
+          actual=$(openssl x509 -in dss-work/lotl-signing-cert.pem -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':')
+          if [ "${actual^^}" != "${LOTL_SIGNING_CERT_SHA256}" ]; then
+            echo "Signing certificate fingerprint mismatch: ${actual}"
+            exit 1
+          fi
+          curl -fsSL -o dss-work/list_of_trusted_lists.xml "${LOTL_BASE_URL}/list_of_trusted_lists.xml"
+          curl -fsSL -o dss-work/list_of_trusted_lists.jws "${LOTL_BASE_URL}/list_of_trusted_lists.jws"
+
+      - name: Validate published LoTL (XML + JWS)
+        env:
+          JAR: tools/dss-validate/target/dss-validate-1.0.0-SNAPSHOT.jar
+        run: |
+          status=0
+          java -jar "$JAR" \
+            --signed-file dss-work/list_of_trusted_lists.xml \
+            --trust-anchors dss-work/lotl-signing-cert.pem \
+            --require-indication "${DSS_REQUIRE_INDICATION}" \
+            --report-dir dss-work/reports || status=1
+          java -jar "$JAR" \
+            --signed-file dss-work/list_of_trusted_lists.jws \
+            --trust-anchors dss-work/lotl-signing-cert.pem \
+            --require-indication "${DSS_REQUIRE_INDICATION}" \
+            --report-dir dss-work/reports || status=1
+          exit "${status}"
+
+      - name: Validate allowlisted participant LoTEs
+        env:
+          JAR: tools/dss-validate/target/dss-validate-1.0.0-SNAPSHOT.jar
+        run: |
+          # Small allowlist: IDunion PID / Wallet / WRPAC (same PEM trust model as tools/lotl).
+          status=0
+          for entry in \
+            lotl/tl_entries/pid-provider/idunion.json \
+            lotl/tl_entries/wallet-provider/idunion.json \
+            lotl/tl_entries/wrpac-provider/idunion.json
+          do
+            name=$(echo "$entry" | tr '/' '_')
+            python3 tools/dss-validate/fetch_entry.py "$entry" "dss-work/${name}"
+            java -jar "$JAR" \
+              --signed-file "dss-work/${name}.xml" \
+              --trust-anchors "dss-work/${name}.pem" \
+              --require-indication "${DSS_REQUIRE_INDICATION}" \
+              --report-dir dss-work/reports || status=1
+          done
+          exit "${status}"
+
+      - name: Upload DSS reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dss-simple-reports
+          path: dss-work/reports/
+          if-no-files-found: warn
