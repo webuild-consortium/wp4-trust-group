@@ -2,7 +2,7 @@
   "LoTE": {
     "ListAndSchemeInformation": {
       "LoTEVersionIdentifier": 1,
-      "LoTESequenceNumber": 2,
+      "LoTESequenceNumber": 3,
       "LoTEType": "http://uri.etsi.org/19602/LoTLType/EUListOfTrustedLists",
       "SchemeOperatorName": [
         {
@@ -45,8 +45,8 @@
       ],
       "StatusDeterminationApproach": "http://uri.etsi.org/TrstSvc/TrustedList/StatusDetn/EUappropriate",
       "SchemeTerritory": "EU",
-      "ListIssueDateTime": "2026-12-13T09:11:51Z",
-      "NextUpdate": "2027-06-13T09:11:51Z",
+      "ListIssueDateTime": "2026-12-17T08:31:36Z",
+      "NextUpdate": "2027-06-17T08:31:36Z",
       "DistributionPoints": [
         "https://webuild-consortium.github.io/wp4-trust-group/list_of_trusted_lists.json"
       ],
@@ -197,6 +197,31 @@
                 }
               ],
               "SchemeTerritory": "IT",
+              "MimeType": "application/vnd.etsi.tsl+xml"
+            }
+          ]
+        },
+        {
+          "LoTELocation": "https://tl-api.dev.idunion.info/api/v1/jWhqW1bU/etsi/tl.xml",
+          "ServiceDigitalIdentities": [
+            {
+              "X509Certificates": [
+                {
+                  "val": "MIIC+jCCAqGgAwIBAgIRANKNu0CTFboRSSrzm+xgNmcwCgYIKoZIzj0EAwIwgYkxCzAJBgNVBAYTAkRFMQkwBwYDVQQIEwAxDzANBgNVBAcTBkxhbmdlbjEXMBUGA1UECRMOUmhlaW5zdHJhc3NlIDUxDjAMBgNVBBETBTYzMjI1MRQwEgYDVQQKEwtJRHVuaW9uIFNDRTEfMB0GA1UEAxMWaHR0cHM6Ly93d3cuaWR1bmlvbi5ldTAeFw0yNjEwMjAwODM4MTlaFw0yOTAzMTkyMzU5NTlaMIGJMQswCQYDVQQGEwJERTEJMAcGA1UECBMAMQ8wDQYDVQQHEwZMYW5nZW4xFzAVBgNVBAkTDlJoZWluc3RyYXNzZSA1MQ4wDAYDVQQREwU2MzIyNTEUMBIGA1UEChMLSUR1bmlvbiBTQ0UxHzAdBgNVBAMTFmh0dHBzOi8vd3d3LmlkdW5pb24uZXUwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASkx+KMeiWf3JJh0Kvh+kRMNYgGy8mHB1a08Sibbw6ZH9HpX9MdqWsj2v9NjLozpnm4/SH/iasDGObL2Rz72OlTo4HnMIHkMA4GA1UdDwEB/wQEAwIBhjARBgNVHSUECjAIBgYEAJE3AwAwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUiLzRqbp06YtSxkw7I4anV4sb86MwHwYDVR0jBBgwFoAUiLzRqbp06YtSxkw7I4anV4sb86MwbgYDVR0RBGcwZYEPaW5mb0BpZHVuaW9uLmV1hlJodHRwczovL2FwaS53YWxsZXQuaWR1bmlvbi5pbmZvL2FwaS92MS9pc3N1ZXIvMDFhMTU4NzEtODY0ZS03YzM2LTgwMzMtNDQxNTgyOGRlODBiMAoGCCqGSM49BAMCA0cAMEQCIFRQtuiy+JOPYAJRV/zq3P8gSb2+xVrTSQF18p+09Vc9AiBrA2IQ53++gi1a/LbTr8/HY4RNLYB6sSXBz99Hu4RPmw=="
+                }
+              ]
+            }
+          ],
+          "LoTEQualifiers": [
+            {
+              "LoTEType": "http://uri.etsi.org/TrstSvc/TrustedList/TSLType/EUgeneric",
+              "SchemeOperatorName": [
+                {
+                  "lang": "en",
+                  "value": "IDunion SCE"
+                }
+              ],
+              "SchemeTerritory": "DE",
               "MimeType": "application/vnd.etsi.tsl+xml"
             }
           ]
@@ -355,7 +380,7 @@
     }
   },
   "signature": {
-    "protected": "eyJhbGciOiJFUzI1NiIsImlhdCI6MTc5NzE1MzExMSwieDVjIjpbIk1JSUJzakNDQVZtZ0F3SUJBZ0lUUHZQRitYOEdoVml5MG96a0xQTzcrMVlOSVRBS0JnZ3Foa2pPUFFRREFqQXdNUXN3Q1FZRFZRUUdFd0pGVlRFaE1COEdBMVVFQ2d3WVYxQTBJRlJ5ZFhOMElGSmxaMmx6ZEhKNUlFZHliM1Z3TUI0WERUSTJNRE15TURFek1qZ3lOVm9YRFRJNU1ETXhPVEV6TWpneU5Wb3dNREVMTUFrR0ExVUVCaE1DUlZVeElUQWZCZ05WQkFvTUdGZFFOQ0JVY25WemRDQlNaV2RwYzNSeWVTQkhjbTkxY0RCWk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQkpvSTllM21lRkkrK1VoUUFHM2NscEtrYlNUTDJZSXVoR1ovNEM0a2JQampFZ2JMOGhLeXdRVWxDTjZUWFVpcEQ4U01qY2VaM1BuQjUycVpnQUs5UWgyalVqQlFNQTRHQTFVZER3RUIvd1FFQXdJR3dEQVJCZ05WSFNVRUNqQUlCZ1lFQUpFM0F3QXdEQVlEVlIwVEFRSC9CQUl3QURBZEJnTlZIUTRFRmdRVWg3OGJDUXdqQ1FJQ3d4dG42RkhFUUFrdG43WXdDZ1lJS29aSXpqMEVBd0lEUndBd1JBSWdmYmtOMjJ3UXpqOGtmb0FndllrMXU4Nm4vakhEQjFGRVhKQTdhSDRWdVJFQ0lIdWxsalQ0OThZaXFuQ2dSVTdVbFJYU0YvTXBDMDJyMVYxRGpBdWU1bFlGIl19",
-    "signature": "YrjEPtb_7-GPsILSOj2qCqt1Nj2n0lJBp5CjeBLXvM-83XSr54eN8wxPAhkiY4Y6rZ1mc7DZ5AfUdOpwI5o6_g"
+    "protected": "eyJhbGciOiJFUzI1NiIsImlhdCI6MTc5NzQ5NjI5NiwieDVjIjpbIk1JSUJzakNDQVZtZ0F3SUJBZ0lUUHZQRitYOEdoVml5MG96a0xQTzcrMVlOSVRBS0JnZ3Foa2pPUFFRREFqQXdNUXN3Q1FZRFZRUUdFd0pGVlRFaE1COEdBMVVFQ2d3WVYxQTBJRlJ5ZFhOMElGSmxaMmx6ZEhKNUlFZHliM1Z3TUI0WERUSTJNRE15TURFek1qZ3lOVm9YRFRJNU1ETXhPVEV6TWpneU5Wb3dNREVMTUFrR0ExVUVCaE1DUlZVeElUQWZCZ05WQkFvTUdGZFFOQ0JVY25WemRDQlNaV2RwYzNSeWVTQkhjbTkxY0RCWk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQkpvSTllM21lRkkrK1VoUUFHM2NscEtrYlNUTDJZSXVoR1ovNEM0a2JQampFZ2JMOGhLeXdRVWxDTjZUWFVpcEQ4U01qY2VaM1BuQjUycVpnQUs5UWgyalVqQlFNQTRHQTFVZER3RUIvd1FFQXdJR3dEQVJCZ05WSFNVRUNqQUlCZ1lFQUpFM0F3QXdEQVlEVlIwVEFRSC9CQUl3QURBZEJnTlZIUTRFRmdRVWg3OGJDUXdqQ1FJQ3d4dG42RkhFUUFrdG43WXdDZ1lJS29aSXpqMEVBd0lEUndBd1JBSWdmYmtOMjJ3UXpqOGtmb0FndllrMXU4Nm4vakhEQjFGRVhKQTdhSDRWdVJFQ0lIdWxsalQ0OThZaXFuQ2dSVTdVbFJYU0YvTXBDMDJyMVYxRGpBdWU1bFlGIl19",
+    "signature": "miyd9WDJq6XkZW3j6TFBU-tY8JsbiJGcI3LRL8r5CCmiGhwUcitCcGhbsLpqMcBjTz1gbI_geWBbXsd9_ItgvA"
   }
 }
