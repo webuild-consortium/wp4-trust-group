@@ -18,6 +18,7 @@ from typing import Any
 from lxml import etree  # nosec B410
 
 from tools.lotl.settings import (
+    NS_LOTE,
     SVC_TYPE_EAA,
     SVC_TYPE_EAA_Q,
     TS_119_612_TL_TYPES,
@@ -285,6 +286,17 @@ def _check_common_profile(
             f"{label} lists must be ETSI TS 119 612 XML Trusted Lists "
             f"(root TrustServiceStatusList); got {root_local!r}"
         )
+    elif (
+        tl_type not in TS_119_612_TL_TYPES
+        and root_local
+        and root_local != "ListOfTrustedEntities"
+        and root_local != "LoTE"
+    ):
+        # JSON path passes root_local="LoTE"; XML LoTE must use XSD root.
+        errors.append(
+            "TS 119 602 LoTE XML must use root element ListOfTrustedEntities "
+            f"(namespace {NS_LOTE}); got {root_local!r}"
+        )
 
     if not list_type_uri:
         errors.append(
@@ -490,6 +502,47 @@ def _validate_xml_signatures(root: etree._Element) -> list[str]:
     return errors
 
 
+def _namespace_uri(tag: str) -> str:
+    if isinstance(tag, str) and tag.startswith("{") and "}" in tag:
+        return tag[1:].split("}", 1)[0]
+    return ""
+
+
+def _validate_lote_xml_structure(root: etree._Element) -> list[str]:
+    """TS 119 602 Annex A.2.1 structural checks beyond URI/profile tables."""
+    errors: list[str] = []
+    ns = _namespace_uri(root.tag)
+    if ns and ns != NS_LOTE:
+        errors.append(
+            f"TS 119 602 LoTE XML root namespace must be {NS_LOTE!r}; got {ns!r}"
+        )
+    elif not ns:
+        errors.append(
+            f"TS 119 602 LoTE XML root must be in namespace {NS_LOTE!r}"
+        )
+
+    lote_tag = root.get("LOTETag")
+    if lote_tag is None:
+        errors.append("ListOfTrustedEntities/@LOTETag is required (TS 119 602 XSD)")
+    elif not str(lote_tag).strip():
+        errors.append(
+            "ListOfTrustedEntities/@LOTETag must be a non-empty URI "
+            "(empty LOTETag is invalid)"
+        )
+
+    for el in root.iter():
+        if _local_name(el.tag) != "Name":
+            continue
+        if any(True for _ in el):
+            errors.append(
+                "Element 'Name' must have no element children "
+                "(use text content with xml:lang; do not wrap in "
+                "NonEmptyNormalizedString)"
+            )
+            break
+    return errors
+
+
 def validate_xml_list(xml_bytes: bytes, *, tl_type: str) -> list[str]:
     """Validate a published XML TL/LoTE against the WP4/ETSI profile."""
     try:
@@ -499,6 +552,8 @@ def validate_xml_list(xml_bytes: bytes, *, tl_type: str) -> list[str]:
 
     errors = _validate_xml_signatures(root)
     root_local = _local_name(root.tag)
+    if tl_type not in TS_119_612_TL_TYPES:
+        errors.extend(_validate_lote_xml_structure(root))
     lote_type = _first_text(root, "LoTEType")
     tsl_type = _first_text(root, "TSLType")
     list_type = tsl_type if tl_type in TS_119_612_TL_TYPES else (lote_type or tsl_type)
@@ -715,10 +770,21 @@ def validate_published_document(
     url: str = "",
     content_type: str = "",
 ) -> list[str]:
-    """Validate one published TL/LoTE body (XML or JSON)."""
+    """Validate one published TL/LoTE body (XML or JSON).
+
+    For TS 119 602 XML LoTEs, also runs the vendored ``1960201`` XSD (CI /
+    ``--validate-published`` path). Profile-only callers use ``validate_xml_list``.
+    """
     fmt = detect_list_format(content, url=url, content_type=content_type)
     if fmt == "xml":
-        return validate_xml_list(content, tl_type=tl_type)
+        errors = validate_xml_list(content, tl_type=tl_type)
+        if tl_type not in TS_119_612_TL_TYPES:
+            from tools.lotl.lote_xml_validate import (  # local import avoids cycles
+                validate_lote_against_xsd,
+            )
+
+            errors.extend(validate_lote_against_xsd(content))
+        return errors
     if fmt == "json":
         return validate_json_list(content, tl_type=tl_type)
     return [

@@ -54,6 +54,22 @@ TL_TYPE_TO_REFERENCE_URI = {
 # National TS 119 612 XML Trusted Lists (not TS 119 602 LoTE / Annex H).
 TS_119_612_TL_TYPES = frozenset({"qeaa-provider", "eaa-provider"})
 
+# TS 119 602 Annex D/E/F/G/I: normative binding is JSON + JAdES (not XML).
+# Annex H (pub-eaa-provider) may use XML or JSON. When publishers set
+# ``tl_url_json``, WP4 published validation expects that URL to be present.
+TS_119_602_JSON_BINDING_TL_TYPES = frozenset(
+    {
+        "pid-provider",
+        "wallet-provider",
+        "wrpac-provider",
+        "wrprc-provider",
+        "ebwoid-provider",
+    }
+)
+
+# TS 119 602 explicit-scheme XML namespace (Annex A.2.1 / 1960201 XSD).
+NS_LOTE = "http://uri.etsi.org/019602/v1#"
+
 # ETSI TS 119 612 clause 5.5.1.1 — how EAA vs QEAA vs Pub-EAA are distinguished
 # on a national TSL (same TSLType EUgeneric).
 SVC_TYPE_EAA = "http://uri.etsi.org/TrstSvc/Svctype/EAA"

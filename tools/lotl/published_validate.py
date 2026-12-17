@@ -12,6 +12,7 @@ from typing import TextIO
 from tools.lotl.collector import collect_entries
 from tools.lotl.list_profile import summarize_published_document, validate_published_document
 from tools.lotl.log import get_logger
+from tools.lotl.settings import TS_119_602_JSON_BINDING_TL_TYPES
 from tools.lotl.tl_entry import TLEntry
 from tools.lotl.tl_validator import (
     fetch_tl,
@@ -119,6 +120,25 @@ _FIX_HINTS: tuple[tuple[str, str], ...] = (
     (
         "document Reference transforms",
         "The document ds:Reference must have exactly two transforms: enveloped-signature, then exclusive C14N.",
+    ),
+    (
+        "ListOfTrustedEntities",
+        "TS 119 602 LoTE XML root must be ListOfTrustedEntities in "
+        "http://uri.etsi.org/019602/v1# with a non-empty LOTETag; then re-sign.",
+    ),
+    (
+        "Name' must have no element children",
+        "Encode Name as text with xml:lang, e.g. <Name xml:lang=\"en\">…</Name> "
+        "(no NonEmptyNormalizedString child).",
+    ),
+    (
+        "tl_url_json must point",
+        "For Annex D/E/F/G/I set tl_url_json to the JSON/JAdES LoTE URL "
+        "(normative binding); XML alone is not the European profile format.",
+    ),
+    (
+        "JSON binding requires tl_url_json",
+        "Publish a JSON + JAdES LoTE and set tl_url_json on the LoTL entry.",
     ),
 )
 
@@ -299,6 +319,20 @@ def check_entry_publications(
             errors.extend(
                 _try_crypto_verify(body, content_type, url, entry.trust_anchor)
             )
+        observed = summarize_published_document(
+            body, url=url, content_type=content_type
+        )
+        # Annex D/E/F/G/I: once tl_url_json is registered, that URL must be JSON/JAdES.
+        if (
+            entry.tl_type in TS_119_602_JSON_BINDING_TL_TYPES
+            and entry.tl_url_json
+            and url == entry.tl_url_json
+            and observed.get("format") == "xml"
+        ):
+            errors.append(
+                "tl_url_json must point to a JSON/JAdES LoTE for Annex D/E/F/G/I "
+                f"(TS 119 602 JSON binding); got XML at {url}"
+            )
         results.append(
             PublicationCheck(
                 label=label,
@@ -306,9 +340,33 @@ def check_entry_publications(
                 errors=errors,
                 content_type=content_type,
                 size_bytes=len(body),
-                observed=summarize_published_document(
-                    body, url=url, content_type=content_type
-                ),
+                observed=observed,
+            )
+        )
+
+    # Soft pilot: XML-only is still accepted until publishers set tl_url_json.
+    # When LOTL_REQUIRE_JSON_BINDING=1, missing tl_url_json fails CI for D/E/F/G/I.
+    require_json = os.environ.get("LOTL_REQUIRE_JSON_BINDING", "").strip() in {
+        "1",
+        "true",
+        "True",
+        "yes",
+        "YES",
+    }
+    if (
+        require_json
+        and entry.tl_type in TS_119_602_JSON_BINDING_TL_TYPES
+        and not entry.tl_url_json
+    ):
+        results.append(
+            PublicationCheck(
+                label=label,
+                url="",
+                errors=[
+                    "JSON binding requires tl_url_json for Annex D/E/F/G/I "
+                    f"({entry.tl_type}); set LOTL_REQUIRE_JSON_BINDING only after "
+                    "the publisher exposes a JSON/JAdES URL"
+                ],
             )
         )
     return results

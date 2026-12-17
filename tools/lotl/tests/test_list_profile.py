@@ -57,11 +57,13 @@ def _xml(
     nxt: str | None = None,
     entity: bool = True,
     signed: bool = True,
-    root: str = "TrustedEntitiesList",
+    root: str = "ListOfTrustedEntities",
     tsl_type: str | None = None,
     extra_transform_xml: str = "",
     ref_uri: str = "",
     c14n: str = C14N,
+    lote_tag: str | None = "http://uri.etsi.org/019602/v1#tag",
+    name_wrapper: bool = False,
 ) -> bytes:
     now = datetime.now(timezone.utc)
     if issue is None:
@@ -117,10 +119,19 @@ def _xml(
     <ds:SignatureValue>abc</ds:SignatureValue>
   </ds:Signature>"""
     lote_xml = f"<LoTEType>{lote_type}</LoTEType>" if lote_type else ""
+    tag_attr = f' LOTETag="{lote_tag}"' if lote_tag is not None else ""
+    scheme_name = (
+        '<SchemeOperatorName><Name xml:lang="en">'
+        "<NonEmptyNormalizedString>WP4</NonEmptyNormalizedString>"
+        "</Name></SchemeOperatorName>"
+        if name_wrapper
+        else '<SchemeOperatorName><Name xml:lang="en">WP4</Name></SchemeOperatorName>'
+    )
     return f"""<?xml version="1.0" encoding="UTF-8"?>
-<{root} xmlns="http://uri.etsi.org/019602/v1#" Id="root-1">
+<{root} xmlns="http://uri.etsi.org/019602/v1#" Id="root-1"{tag_attr}>
   <ListAndSchemeInformation>
     {lote_xml}{tsl_xml}
+    {scheme_name}
     <StatusDeterminationApproach>{detn}</StatusDeterminationApproach>
     <SchemeTypeCommunityRules>
       <URI>{rules}</URI>
@@ -138,6 +149,24 @@ def _xml(
 def test_pid_xml_profile_passes() -> None:
     errors = validate_xml_list(_xml(), tl_type="pid-provider")
     assert errors == []
+
+
+def test_wrong_lote_xml_root_is_rejected() -> None:
+    errors = validate_xml_list(
+        _xml(root="TrustedEntitiesList"),
+        tl_type="pid-provider",
+    )
+    assert any("ListOfTrustedEntities" in e for e in errors)
+
+
+def test_empty_lote_tag_is_rejected() -> None:
+    errors = validate_xml_list(_xml(lote_tag=""), tl_type="pid-provider")
+    assert any("LOTETag" in e for e in errors)
+
+
+def test_name_element_children_are_rejected() -> None:
+    errors = validate_xml_list(_xml(name_wrapper=True), tl_type="pid-provider")
+    assert any("Name' must have no element children" in e for e in errors)
 
 
 def test_xpath_filter2_is_rejected() -> None:
@@ -388,8 +417,10 @@ def test_validate_published_document_unknown() -> None:
 
 
 def test_validate_published_document_routes_xml_and_json() -> None:
+    # Profile-only checks pass on the minimal fixture; published path also runs XSD.
+    assert validate_xml_list(_xml(), tl_type="pid-provider") == []
     xml_errs = validate_published_document(_xml(), tl_type="pid-provider", url="https://x/tl.xml")
-    assert xml_errs == []
+    assert any("LoTE XSD:" in e for e in xml_errs)
     json_errs = validate_published_document(
         b"not-json",
         tl_type="pid-provider",
@@ -589,7 +620,7 @@ def test_json_protected_not_object() -> None:
 
 def test_signature_without_document_reference() -> None:
     xml = b"""<?xml version="1.0"?>
-    <TrustedEntitiesList xmlns="http://uri.etsi.org/019602/v1#">
+    <ListOfTrustedEntities xmlns="http://uri.etsi.org/019602/v1#" Id="root-1" LOTETag="http://uri.etsi.org/019602/v1#tag">
       <ListAndSchemeInformation>
         <LoTEType>http://uri.etsi.org/19602/LoTEType/EUPIDProvidersList</LoTEType>
         <StatusDeterminationApproach>http://uri.etsi.org/19602/PIDProvidersList/StatusDetn/EU</StatusDeterminationApproach>
@@ -621,7 +652,7 @@ def test_signature_without_document_reference() -> None:
         </ds:SignedInfo>
         <ds:SignatureValue>x</ds:SignatureValue>
       </ds:Signature>
-    </TrustedEntitiesList>
+    </ListOfTrustedEntities>
     """
     errors = validate_xml_list(xml, tl_type="pid-provider")
     assert any("no document ds:Reference" in e for e in errors)
@@ -658,7 +689,7 @@ def test_wrong_status_detn_value() -> None:
 def test_summarize_xml_exposes_transforms() -> None:
     info = summarize_published_document(_xml(transforms=[XPATH2, C14N]))
     assert info["format"] == "xml"
-    assert info["root"] == "TrustedEntitiesList"
+    assert info["root"] == "ListOfTrustedEntities"
     assert XPATH2 in info["transforms"]
     assert info["signatures"] == "1"
     assert info["entities"] == "1"
