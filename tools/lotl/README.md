@@ -102,6 +102,18 @@ python -m tools.lotl --validate-published --tl-entries-dir lotl/tl_entries/
 python -m tools.lotl --log-level DEBUG ...
 ```
 
+### EU DSS second opinion (optional CI)
+
+Python `--validate-published` and the scheduled SUNET [`lol`](https://github.com/SUNET/vc) job (`.github/workflows/lotl-check.yml`) remain the primary gates. For an independent ETSI/DSS Simple Report on the same pilot trust model, use [`tools/dss-validate`](../dss-validate/) (Java 17, Maven) and the optional workflow [`.github/workflows/lotl-dss.yml`](../../.github/workflows/lotl-dss.yml):
+
+| Check | Tool | Trust model |
+|-------|------|-------------|
+| Profile / XSD / LOTETag / self-pointer | `python -m tools.lotl --validate-published` | Per-entry `trust_anchor` PEM |
+| Published LoTL integrity + pointer anchors | `lol` (`lotl-check.yml`) | Pinned `lotl-signing-cert.pem` + exported list anchors |
+| XAdES/JAdES crypto indication (`TOTAL_PASSED`) | EU DSS (`lotl-dss.yml`) | Same PEM anchors — **not** the EU OJ LOTL |
+
+DSS does not replace content/profile gates (placeholder `LOTETag`, missing self-pointer, empty scheme fields, sequence). Do not enable default EU TSL loading for pilot lists; they are not OJ-listed and would report `INDETERMINATE` despite valid crypto.
+
 Key and certificate can be provided via `--signing-key` / `--signing-cert` or via environment variables `LOTL_SIGNING_KEY` and `LOTL_SIGNING_CERT`.
 
 The GitHub Pages build verifies the signed JSON against `LOTL_SIGNING_CERT`,

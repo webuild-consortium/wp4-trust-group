@@ -97,5 +97,8 @@ celerybeat.pid
 
 lotl/certs/
 
+# Maven (tools/dss-validate)
+**/target/
+
 # tests 
 /tests/specification/
