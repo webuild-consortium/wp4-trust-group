@@ -162,6 +162,40 @@ def test_json_validator_rejects_profile_violations(sample_tl_entry: TLEntry) -> 
     assert "points to a TS 119 602 LoTE" in joined
 
 
+def test_json_validator_requires_explicit_scheme_fields(sample_tl_entry: TLEntry) -> None:
+    doc = generate_lotl_json([sample_tl_entry])
+    lasi = doc["LoTE"]["ListAndSchemeInformation"]
+    del lasi["SchemeTypeCommunityRules"]
+    del lasi["PolicyOrLegalNotice"]
+    joined = " ".join(validate_lote_json(doc))
+    assert "SchemeTypeCommunityRules" in joined
+    assert "PolicyOrLegalNotice" in joined
+
+
+def test_scheme_signer_identity_match_and_mismatch() -> None:
+    from tools.lotl.lotl_profile import scheme_signer_identity_errors
+
+    lasi = {
+        "SchemeOperatorName": [{"lang": "en", "value": "WP4 Trust Registry Group"}],
+        "SchemeTerritory": "EU",
+    }
+    assert (
+        scheme_signer_identity_errors(
+            lasi,
+            cert_organization="WP4 Trust Registry Group",
+            cert_country="EU",
+        )
+        == []
+    )
+    errors = scheme_signer_identity_errors(
+        lasi,
+        cert_organization="WE BUILD WP4 Trust Group",
+        cert_country="NL",
+    )
+    assert any("Subject O must match SchemeOperatorName" in e for e in errors)
+    assert any("Subject C must match SchemeTerritory" in e for e in errors)
+
+
 def test_json_validator_rejects_empty_electronic_address(sample_tl_entry: TLEntry) -> None:
     doc = generate_lotl_json([sample_tl_entry])
     doc["LoTE"]["ListAndSchemeInformation"]["SchemeOperatorAddress"][

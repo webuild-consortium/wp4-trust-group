@@ -44,6 +44,34 @@ def test_produce_rejects_expired_signing_cert(
     assert code == 1
 
 
+def test_produce_rejects_scheme_operator_cert_mismatch(
+    tl_entries_dir: Path,
+    tmp_path: Path,
+    signing_key_and_cert: tuple[Path, Path],
+) -> None:
+    """Produce fails when SchemeOperatorName does not match signing cert O (#175)."""
+    key_path, cert_path = signing_key_and_cert
+    with patch(
+        "tools.lotl.producer.generate_lotl_json",
+        side_effect=lambda *a, **k: __import__(
+            "tools.lotl.json_generator", fromlist=["generate_lotl_json"]
+        ).generate_lotl_json(
+            *a,
+            **{
+                **k,
+                "scheme_operator_name": "WE BUILD WP4 Trust Group",
+            },
+        ),
+    ):
+        code = produce(
+            tl_entries_dir=tl_entries_dir,
+            output_dir=tmp_path,
+            signing_key=key_path.read_text(),
+            signing_cert=cert_path.read_text(),
+        )
+    assert code == 1
+
+
 def test_produce_requires_signing(tl_entries_dir: Path, tmp_path: Path) -> None:
     """Produce without key/cert returns 1."""
     code = produce(

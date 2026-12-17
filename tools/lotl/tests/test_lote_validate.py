@@ -36,6 +36,16 @@ def test_validate_rejects_wrong_document_lote_type() -> None:
     assert any("LoTL" in e for e in errors)
 
 
+def test_validate_rejects_missing_explicit_scheme_fields(sample_tl_entry: TLEntry) -> None:
+    doc = generate_lotl_json([sample_tl_entry], sequence_number=1)
+    lasi = doc["LoTE"]["ListAndSchemeInformation"]
+    del lasi["SchemeTypeCommunityRules"]
+    del lasi["PolicyOrLegalNotice"]
+    errors = validate_lote_json(doc)
+    assert any("SchemeTypeCommunityRules" in e for e in errors)
+    assert any("PolicyOrLegalNotice" in e for e in errors)
+
+
 def test_validate_rejects_bad_datetime() -> None:
     doc = generate_lotl_json([], sequence_number=1)
     doc["LoTE"]["ListAndSchemeInformation"]["ListIssueDateTime"] = "not-a-time"

@@ -10,6 +10,10 @@ from tools.lotl.lote_validate import validate_lote_json
 from tools.lotl.jades_signer import sign_json_and_compact
 from tools.lotl.json_generator import generate_lotl_json
 from tools.lotl.log import get_logger
+from tools.lotl.lotl_profile import (
+    scheme_signer_identity_errors,
+    signing_cert_subject_o_and_c,
+)
 from tools.lotl.settings import (
     LOTL_JSON_FILENAME,
     LOTL_JWS_FILENAME,
@@ -156,6 +160,21 @@ def produce(
         for err in signing_cert_errors:
             logger.error(err)
         return 1
+
+    lasi = lotl_json.get("LoTE", {}).get("ListAndSchemeInformation", {})
+    if isinstance(lasi, dict):
+        try:
+            cert_o, cert_c = signing_cert_subject_o_and_c(signing_cert)
+        except Exception as e:
+            logger.error("Cannot read LoTL signing certificate Subject: %s", e)
+            return 1
+        identity_errors = scheme_signer_identity_errors(
+            lasi, cert_organization=cert_o, cert_country=cert_c
+        )
+        if identity_errors:
+            for err in identity_errors:
+                logger.error(err)
+            return 1
 
     try:
         signed_json, compact_jws = sign_json_and_compact(
