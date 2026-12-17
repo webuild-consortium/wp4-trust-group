@@ -399,7 +399,7 @@ sequenceDiagram
 
     rect rgb(255, 230, 230)
         Note over TLP,TL: Phase 3: National non-qualified EAA Provider Trusted List and Member State QTSP Trusted List for QEAA Providers Publication and Notification
-        TLP->>TLP: 8. Compile non-qualified EAA Provider Trusted List<br/>(TS 119 612 TSL; Svctype/EAA)
+        TLP->>TLP: 8. Compile non-qualified EAA Provider Trusted List<br/>(TS 119 612 TSL, Svctype/EAA)
         Note right of TLP: Include trust anchors:<br/>non-qualified EAA Provider keys
         
         TLP->>TL: 9. Sign/Seal & Publish national non-qualified EAA Provider Trusted List and Member State QTSP Trusted List for QEAA Providers<br/>(national extension)

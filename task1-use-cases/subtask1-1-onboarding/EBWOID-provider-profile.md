@@ -12,7 +12,7 @@ The document specifies a LoTE profile aimed at supporting the issuance of EBWOID
 
 ## Scope
 
-The Trusted List of EBWOID Providers is intended to convey trust in a set of legal entities and their solutions, within [REGULATION (EU) 2024/1183](https://eur-lex.europa.eu/eli/reg/2024/1183/oj/eng). The WEBUILD Consortia is tasked with designing, implementing, and testing the trusted digital business identity ecosystem envisioned by this regulation. This specification outlines the onboarding and the profile of a Trusted List for EBWOID providers within WEBUILD. Wherever feasible, the specification closely aligns to processes defined in the Regulation as well as the [Architecture and Reference Framework](https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework/blob/main/docs/architecture-and-reference-framework-main.md#622-wallet-provider-registration-and-notification), interpreting them for the testing purposes specific to WEBUILD.
+The Trusted List of EBWOID Providers is intended to convey trust in a set of legal entities and their solutions, within [REGULATION (EU) 2024/1183](https://eur-lex.europa.eu/eli/reg/2024/1183/oj/eng). The WEBUILD Consortia is tasked with designing, implementing, and testing the trusted digital business identity ecosystem envisioned by this regulation. This specification outlines the onboarding and the profile of a Trusted List for EBWOID providers within WEBUILD. Wherever feasible, the specification closely aligns to processes defined in the Regulation as well as the [Architecture and Reference Framework](https://eudi.dev/3.0.0/architecture-and-reference-framework-main/#622-wallet-provider-notification), interpreting them for the testing purposes specific to WEBUILD.
 
 ## Terminology
 

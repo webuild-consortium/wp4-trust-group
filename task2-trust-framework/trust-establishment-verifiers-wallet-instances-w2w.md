@@ -245,7 +245,7 @@ Notifications include **authenticity and validity of wallet units**; RFC 3647 ce
 
 > Similar to KAs, the Wallet Unit presents WIAs only to PID Providers and Attestation Providers, but not to Relying Parties.
 
-([§6.5.3.5](https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework/blob/main/docs/architecture-and-reference-framework-main.md))
+([§6.5.3.5](https://eudi.dev/3.0.0/architecture-and-reference-framework-main/#6535-wallet-provider-issues-one-or-more-wias-to-the-wallet-unit))
 
 ### 7.2 W2W — technical prohibition
 
@@ -343,7 +343,7 @@ The points from this report that the framework carries forward are:
 
 | Document | Path |
 |----------|------|
-| Main architecture | `docs/architecture-and-reference-framework-main.md` |
+| Main architecture | `docs/main/` (https://eudi.dev/3.0.0/architecture-and-reference-framework-main/) |
 | Annex 2 HLRs | `docs/annexes/annex-2/annex-2.02-high-level-requirements-by-topic.md` |
 | WUA discussion | `docs/discussion-topics/c-wallet-unit-attestation.md` |
 | W2W discussion | `docs/discussion-topics/j-wallet-to-wallet-interactions.md` |
