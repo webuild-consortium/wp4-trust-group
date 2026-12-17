@@ -108,6 +108,13 @@ LOTL_HISTORICAL_INFORMATION_PERIOD = 65535
 # Clause 5.3.10. Also the "CC:" prefix of the scheme name (clause 5.3.6).
 LOTL_SCHEME_TERRITORY = "EU"
 
+# Must match the LoTL signing certificate Subject O (TS 119 602 §6.8.0 / profile §8.3).
+# Override with LOTL_SCHEME_OPERATOR_NAME when rotating the signer.
+LOTL_SCHEME_OPERATOR_NAME = os.environ.get(
+    "LOTL_SCHEME_OPERATOR_NAME", "WP4 Trust Registry Group"
+)
+LOTL_SCHEME_NAME = os.environ.get("LOTL_SCHEME_NAME", "WP4 List of Trusted Lists")
+
 # Scheme operator contact (clause 5.3.5). Override with the LOTL_OPERATOR_* environment variables.
 LOTL_OPERATOR_EMAIL = os.environ.get("LOTL_OPERATOR_EMAIL", "wp4-trust@example.org")
 LOTL_OPERATOR_WEBSITE = os.environ.get(
