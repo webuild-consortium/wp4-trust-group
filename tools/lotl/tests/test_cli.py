@@ -132,6 +132,9 @@ def test_cli_check_expiry_published_lotl(
     from cryptography.hazmat.primitives import serialization
     from tools.lotl.cli import main
 
+    from tools.lotl.lotl_profile import signing_cert_subject_o_and_c
+    from tools.lotl.settings import LOTL_SCHEME_RULES_URI
+
     cert = x509.load_pem_x509_certificate(
         valid_cert_pem.encode(), default_backend()
     )
@@ -140,10 +143,21 @@ def test_cli_check_expiry_published_lotl(
     ).decode()
     header = json.dumps({"alg": "ES256", "x5c": [der_b64]})
     protected = base64.urlsafe_b64encode(header.encode()).decode().rstrip("=")
+    cert_o, cert_c = signing_cert_subject_o_and_c(valid_cert_pem)
     lotl = {
         "signature": {"protected": protected, "signature": "x"},
         "LoTE": {
             "ListAndSchemeInformation": {
+                "SchemeOperatorName": [
+                    {"lang": "en", "value": cert_o or "WP4 Trust Registry Group"}
+                ],
+                "SchemeTerritory": cert_c or "EU",
+                "SchemeTypeCommunityRules": [
+                    {"lang": "en", "uriValue": LOTL_SCHEME_RULES_URI}
+                ],
+                "PolicyOrLegalNotice": [
+                    {"LoTELegalNotice": "WP4 List of Trusted Lists"}
+                ],
                 "PointersToOtherLoTE": [
                     {
                         "LoTELocation": "https://example.com/tl.xml",

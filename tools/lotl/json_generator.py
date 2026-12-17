@@ -20,7 +20,11 @@ from tools.lotl.settings import (
     LOTL_OPERATOR_EMAIL,
     LOTL_OPERATOR_POSTAL_ADDRESS,
     LOTL_OPERATOR_WEBSITE,
+    LOTL_SCHEME_NAME,
+    LOTL_SCHEME_OPERATOR_NAME,
+    LOTL_SCHEME_RULES_URI,
     LOTL_SCHEME_TERRITORY,
+    LOTL_STATUS_DETN_URI,
     MIME_LOTE_JSON,
     MIME_LOTE_XML,
     MIME_TSL_XML,
@@ -128,8 +132,8 @@ def _add_months_safe_utc(dt: datetime, months: int) -> datetime:
 def generate_lotl_json(
     entries: list[TLEntry],
     sequence_number: int = 1,
-    scheme_operator_name: str = "WE BUILD WP4 Trust Group",
-    scheme_name: str = "WP4 List of Trusted Lists",
+    scheme_operator_name: str = LOTL_SCHEME_OPERATOR_NAME,
+    scheme_name: str = LOTL_SCHEME_NAME,
     scheme_information_uri: str = "https://webuild-consortium.github.io/wp4-trust-group/",
     distribution_point_uris: list[str] | None = None,
     scheme_operator_email: str = LOTL_OPERATOR_EMAIL,
@@ -140,6 +144,8 @@ def generate_lotl_json(
 
     Returns a ``{"LoTE": {"ListAndSchemeInformation": ...}}`` document. ``LOTETag``
     is an XML attribute only; it is not included in JSON (same as g119612).
+    Explicit-scheme fields ``SchemeTypeCommunityRules`` and ``PolicyOrLegalNotice``
+    are always set (TS 119 602 Table 1 / issue #174).
     """
     now = datetime.now(timezone.utc)
     issue_dt = now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -184,10 +190,12 @@ def generate_lotl_json(
         "SchemeInformationURI": [
             {"lang": "en", "uriValue": scheme_information_uri}
         ],
-        "StatusDeterminationApproach": (
-            "http://uri.etsi.org/TrstSvc/TrustedList/StatusDetn/EUappropriate"
-        ),
+        "StatusDeterminationApproach": LOTL_STATUS_DETN_URI,
+        "SchemeTypeCommunityRules": [
+            {"lang": "en", "uriValue": LOTL_SCHEME_RULES_URI}
+        ],
         "SchemeTerritory": LOTL_SCHEME_TERRITORY,
+        "PolicyOrLegalNotice": [{"LoTELegalNotice": scheme_name}],
         "ListIssueDateTime": issue_dt,
         "NextUpdate": next_update,
         "DistributionPoints": dist,

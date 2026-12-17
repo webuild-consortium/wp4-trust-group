@@ -6,6 +6,8 @@ List of Trusted Lists (LoTL) producer and validator for the WP4 Trust Infrastruc
 
 **Published participant LoTE XML:** `--validate-published` enforces TS 119 602 Annex A.2.1 structure (`ListOfTrustedEntities` root, non-empty non-placeholder `LOTETag`, `Name` as text), requires `SchemeInformationURI` and a `PointersToOtherLoTE` self-pointer matching the publication URL (issue #165), and runs the vendored `1960201_xsd_schema.xsd`. Annex D/E/F/G/I normative binding is JSON + JAdES; when a publisher sets `tl_url_json`, that URL must be JSON/JAdES. Optional hard gate for missing `tl_url_json`: `LOTL_REQUIRE_JSON_BINDING=1`.
 
+**LoTL JSON (issues #174/#175):** the producer always emits explicit-scheme `SchemeTypeCommunityRules` and `PolicyOrLegalNotice`, and refuses to sign if the signing certificate Subject `O`/`C` do not match `SchemeOperatorName`/`SchemeTerritory`. `--check-expiry --lotl-json <url>` also validates those fields on the published compact LoTL.
+
 ## Quick Start
 
 ```bash

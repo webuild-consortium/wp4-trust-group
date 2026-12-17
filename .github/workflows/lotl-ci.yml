@@ -59,3 +59,7 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: |
           python -m tools.lotl --validate-published --tl-entries-dir lotl/tl_entries/
+
+      # Produce-path gates (#174/#175) are covered by pytest. Published LoTL
+      # explicit-scheme + signer-identity checks run in lotl-cert-expiry.yml via
+      # --check-expiry --lotl-json (fails until the next LoTL republish).
