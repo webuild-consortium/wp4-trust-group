@@ -4,7 +4,11 @@ from __future__ import annotations
 
 import base64
 import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest.mock import patch
+
+import pytest
 
 from tools.lotl.jades_signer import sign_json
 from tools.lotl.list_profile import (
@@ -49,16 +53,23 @@ def _xml(
     svc: str = PID_SVC,
     status: str | None = None,
     hip: str | None = None,
-    issue: str = "2026-01-01T00:00:00Z",
-    nxt: str = "2026-07-01T00:00:00Z",
+    issue: str | None = None,
+    nxt: str | None = None,
     entity: bool = True,
     signed: bool = True,
-    root: str = "TrustedEntitiesList",
+    root: str = "ListOfTrustedEntities",
     tsl_type: str | None = None,
     extra_transform_xml: str = "",
     ref_uri: str = "",
     c14n: str = C14N,
+    lote_tag: str | None = "http://uri.etsi.org/019602/v1#tag",
+    name_wrapper: bool = False,
 ) -> bytes:
+    now = datetime.now(timezone.utc)
+    if issue is None:
+        issue = (now - timedelta(days=1)).isoformat()
+    if nxt is None:
+        nxt = (now + timedelta(days=30)).isoformat()
     tfs = transforms if transforms is not None else [ENV, C14N]
     tf_xml = extra_transform_xml + "".join(
         f'<ds:Transform Algorithm="{alg}"/>' for alg in tfs
@@ -108,10 +119,19 @@ def _xml(
     <ds:SignatureValue>abc</ds:SignatureValue>
   </ds:Signature>"""
     lote_xml = f"<LoTEType>{lote_type}</LoTEType>" if lote_type else ""
+    tag_attr = f' LOTETag="{lote_tag}"' if lote_tag is not None else ""
+    scheme_name = (
+        '<SchemeOperatorName><Name xml:lang="en">'
+        "<NonEmptyNormalizedString>WP4</NonEmptyNormalizedString>"
+        "</Name></SchemeOperatorName>"
+        if name_wrapper
+        else '<SchemeOperatorName><Name xml:lang="en">WP4</Name></SchemeOperatorName>'
+    )
     return f"""<?xml version="1.0" encoding="UTF-8"?>
-<{root} xmlns="http://uri.etsi.org/019602/v1#" Id="root-1">
+<{root} xmlns="http://uri.etsi.org/019602/v1#" Id="root-1"{tag_attr}>
   <ListAndSchemeInformation>
     {lote_xml}{tsl_xml}
+    {scheme_name}
     <StatusDeterminationApproach>{detn}</StatusDeterminationApproach>
     <SchemeTypeCommunityRules>
       <URI>{rules}</URI>
@@ -129,6 +149,24 @@ def _xml(
 def test_pid_xml_profile_passes() -> None:
     errors = validate_xml_list(_xml(), tl_type="pid-provider")
     assert errors == []
+
+
+def test_wrong_lote_xml_root_is_rejected() -> None:
+    errors = validate_xml_list(
+        _xml(root="TrustedEntitiesList"),
+        tl_type="pid-provider",
+    )
+    assert any("ListOfTrustedEntities" in e for e in errors)
+
+
+def test_empty_lote_tag_is_rejected() -> None:
+    errors = validate_xml_list(_xml(lote_tag=""), tl_type="pid-provider")
+    assert any("LOTETag" in e for e in errors)
+
+
+def test_name_element_children_are_rejected() -> None:
+    errors = validate_xml_list(_xml(name_wrapper=True), tl_type="pid-provider")
+    assert any("Name' must have no element children" in e for e in errors)
 
 
 def test_xpath_filter2_is_rejected() -> None:
@@ -379,8 +417,10 @@ def test_validate_published_document_unknown() -> None:
 
 
 def test_validate_published_document_routes_xml_and_json() -> None:
+    # Profile-only checks pass on the minimal fixture; published path also runs XSD.
+    assert validate_xml_list(_xml(), tl_type="pid-provider") == []
     xml_errs = validate_published_document(_xml(), tl_type="pid-provider", url="https://x/tl.xml")
-    assert xml_errs == []
+    assert any("LoTE XSD:" in e for e in xml_errs)
     json_errs = validate_published_document(
         b"not-json",
         tl_type="pid-provider",
@@ -398,10 +438,15 @@ def _lote_json(
     svc: str = PID_SVC,
     status: str | None = None,
     hip: int | None = None,
-    issue: str = "2026-01-01T00:00:00Z",
-    nxt: str = "2026-07-01T00:00:00Z",
+    issue: str | None = None,
+    nxt: str | None = None,
     entities: bool = True,
 ) -> dict:
+    now = datetime.now(timezone.utc)
+    if issue is None:
+        issue = (now - timedelta(days=1)).isoformat()
+    if nxt is None:
+        nxt = (now + timedelta(days=30)).isoformat()
     svc_info: dict = {"ServiceTypeIdentifier": svc}
     if status:
         svc_info["ServiceStatus"] = status
@@ -426,6 +471,28 @@ def _lote_json(
     else:
         lote["TrustedEntitiesList"] = []
     return {"LoTE": lote}
+
+
+@pytest.mark.parametrize("format", ["json", "xml"])
+@pytest.mark.parametrize(
+    ("next_update", "expired"),
+    [
+        ("2026-05-01T11:59:59Z", True),
+        ("2026-05-01T12:00:00Z", True),
+        ("2026-05-01T14:00:01+02:00", False),
+    ],
+)
+def test_published_lote_next_update_freshness(format, next_update, expired) -> None:
+    now = datetime(2026, 5, 1, 12, 0, tzinfo=timezone.utc)
+    issue = "2026-04-01T00:00:00Z"
+    with patch("tools.lotl.list_profile.datetime", wraps=datetime) as clock:
+        clock.now.return_value = now
+        if format == "xml":
+            errors = validate_xml_list(_xml(issue=issue, nxt=next_update), tl_type="pid-provider")
+        else:
+            doc = _lote_json(issue=issue, nxt=next_update)
+            errors = validate_json_list(json.dumps(doc), tl_type="pid-provider")
+    assert any("NextUpdate has expired" in error for error in errors) is expired
 
 
 def test_json_pid_with_jades_passes(signing_key_and_cert: tuple[Path, Path]) -> None:
@@ -553,7 +620,7 @@ def test_json_protected_not_object() -> None:
 
 def test_signature_without_document_reference() -> None:
     xml = b"""<?xml version="1.0"?>
-    <TrustedEntitiesList xmlns="http://uri.etsi.org/019602/v1#">
+    <ListOfTrustedEntities xmlns="http://uri.etsi.org/019602/v1#" Id="root-1" LOTETag="http://uri.etsi.org/019602/v1#tag">
       <ListAndSchemeInformation>
         <LoTEType>http://uri.etsi.org/19602/LoTEType/EUPIDProvidersList</LoTEType>
         <StatusDeterminationApproach>http://uri.etsi.org/19602/PIDProvidersList/StatusDetn/EU</StatusDeterminationApproach>
@@ -585,7 +652,7 @@ def test_signature_without_document_reference() -> None:
         </ds:SignedInfo>
         <ds:SignatureValue>x</ds:SignatureValue>
       </ds:Signature>
-    </TrustedEntitiesList>
+    </ListOfTrustedEntities>
     """
     errors = validate_xml_list(xml, tl_type="pid-provider")
     assert any("no document ds:Reference" in e for e in errors)
@@ -622,7 +689,7 @@ def test_wrong_status_detn_value() -> None:
 def test_summarize_xml_exposes_transforms() -> None:
     info = summarize_published_document(_xml(transforms=[XPATH2, C14N]))
     assert info["format"] == "xml"
-    assert info["root"] == "TrustedEntitiesList"
+    assert info["root"] == "ListOfTrustedEntities"
     assert XPATH2 in info["transforms"]
     assert info["signatures"] == "1"
     assert info["entities"] == "1"

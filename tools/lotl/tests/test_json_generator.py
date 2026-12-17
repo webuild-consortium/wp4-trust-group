@@ -4,7 +4,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from tools.lotl.json_generator import _add_months_safe_utc, generate_lotl_json
-from tools.lotl.settings import LOTL_LOTE_TYPE_URI
+from tools.lotl.settings import (
+    LOTL_LOTE_TYPE_URI,
+    LOTL_SCHEME_OPERATOR_NAME,
+    LOTL_SCHEME_RULES_URI,
+)
 from tools.lotl.tl_entry import TLEntry
 
 
@@ -18,6 +22,14 @@ def test_generate_empty() -> None:
     assert lasi["PointersToOtherLoTE"] == []
     assert isinstance(lasi["DistributionPoints"], list)
     assert all(isinstance(u, str) for u in lasi["DistributionPoints"])
+
+
+def test_generate_includes_explicit_scheme_fields() -> None:
+    """JSON LoTL must emit SchemeTypeCommunityRules and PolicyOrLegalNotice (#174)."""
+    lasi = generate_lotl_json([])["LoTE"]["ListAndSchemeInformation"]
+    assert lasi["SchemeTypeCommunityRules"][0]["uriValue"] == LOTL_SCHEME_RULES_URI
+    assert lasi["PolicyOrLegalNotice"][0]["LoTELegalNotice"]
+    assert lasi["SchemeOperatorName"][0]["value"] == LOTL_SCHEME_OPERATOR_NAME
 
 
 def test_generate_with_entries(sample_tl_entry: TLEntry) -> None:

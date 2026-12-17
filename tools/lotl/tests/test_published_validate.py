@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
+
+import pytest
 
 from tools.lotl.jades_signer import sign_json
 from tools.lotl.list_profile import ENVELOPED_SIGNATURE_URI, EXCLUSIVE_C14N_URI
@@ -24,16 +27,20 @@ from tools.lotl.tl_entry import TLEntry
 ENV = ENVELOPED_SIGNATURE_URI
 C14N = EXCLUSIVE_C14N_URI
 
+NOW = datetime.now(timezone.utc)
+ISSUE = (NOW - timedelta(days=1)).isoformat()
+NEXT_UPDATE = (NOW + timedelta(days=30)).isoformat()
+
 PID_XML = f"""<?xml version="1.0" encoding="UTF-8"?>
-<TrustedEntitiesList xmlns="http://uri.etsi.org/019602/v1#" Id="root-1">
+<ListOfTrustedEntities xmlns="http://uri.etsi.org/019602/v1#" Id="root-1" LOTETag="http://uri.etsi.org/019602/v1#tag">
   <ListAndSchemeInformation>
     <LoTEType>http://uri.etsi.org/19602/LoTEType/EUPIDProvidersList</LoTEType>
     <StatusDeterminationApproach>http://uri.etsi.org/19602/PIDProvidersList/StatusDetn/EU</StatusDeterminationApproach>
     <SchemeTypeCommunityRules>
       <URI>http://uri.etsi.org/19602/PIDProviders/schemerules/EU</URI>
     </SchemeTypeCommunityRules>
-    <ListIssueDateTime>2026-01-01T00:00:00Z</ListIssueDateTime>
-    <NextUpdate><dateTime>2026-07-01T00:00:00Z</dateTime></NextUpdate>
+    <ListIssueDateTime>{ISSUE}</ListIssueDateTime>
+    <NextUpdate><dateTime>{NEXT_UPDATE}</dateTime></NextUpdate>
   </ListAndSchemeInformation>
   <TrustedEntitiesList>
     <TrustedEntity>
@@ -60,7 +67,7 @@ PID_XML = f"""<?xml version="1.0" encoding="UTF-8"?>
     </ds:SignedInfo>
     <ds:SignatureValue>abc</ds:SignatureValue>
   </ds:Signature>
-</TrustedEntitiesList>
+</ListOfTrustedEntities>
 """.encode()
 
 
@@ -137,7 +144,7 @@ def test_validate_entry_xpath_filter2_is_reported(
 
 @patch("tools.lotl.published_validate.fetch_published")
 @patch("tools.lotl.published_validate.validate_tl_signature_xml")
-def test_xades_signed_properties_ref_is_not_crypto_failure(
+def test_xades_reference_verification_failure_is_reported(
     mock_crypto, mock_fetch, sample_tl_entry: TLEntry
 ) -> None:
     mock_fetch.return_value = (PID_XML, "application/xml", None)
@@ -146,7 +153,7 @@ def test_xades_signed_properties_ref_is_not_crypto_failure(
     sample_tl_entry.tl_url_json = None
     sample_tl_entry.tl_url_xml = "https://example.com/tl.xml"
     errors = validate_entry_publications(sample_tl_entry, verify_crypto=True)
-    assert not any("signature verification failed" in e for e in errors)
+    assert any("signature verification failed" in e for e in errors)
 
 
 @patch("tools.lotl.published_validate.fetch_published")
@@ -167,7 +174,7 @@ def test_validate_entry_profile_pass_crypto_fail(
 def test_validate_entry_skips_crypto_when_unsigned(
     mock_fetch, sample_tl_entry: TLEntry
 ) -> None:
-    unsigned = PID_XML.split(b"<ds:Signature")[0] + b"</TrustedEntitiesList>"
+    unsigned = PID_XML.split(b"<ds:Signature")[0] + b"</ListOfTrustedEntities>"
     mock_fetch.return_value = (unsigned, "application/xml", None)
     sample_tl_entry.tl_url = "https://example.com/tl.xml"
     sample_tl_entry.tl_url_json = None
@@ -250,20 +257,20 @@ def test_format_published_report_groups_and_hints() -> None:
         size_bytes=9615,
         observed={
             "format": "xml",
-            "root": "TrustedEntitiesList",
+            "root": "ListOfTrustedEntities",
             "transforms": "http://www.w3.org/2002/06/xmldsig-filter2 -> "
             "http://www.w3.org/2001/10/xml-exc-c14n#",
         },
     )
     passed = PublicationCheck(
-        label="wrpac-provider/raidiam",
+        label="wrpac-provider/idunion",
         url="https://example.com/lote.json",
         errors=[],
         observed={"format": "json", "LoTEType": "EUWRPACProvidersList"},
     )
     text = format_published_report([], [fail, passed], github=False)
     assert "FAIL  wrprc-provider/idunion" in text
-    assert "PASS  wrpac-provider/raidiam" in text
+    assert "PASS  wrpac-provider/idunion" in text
     assert "Observed" in text
     assert "transforms" in text
     assert "enveloped-signature then exclusive C14N" in text
@@ -279,6 +286,31 @@ def test_format_report_local_errors() -> None:
     assert "FAIL  (local tl_entries files)" in text
     assert "Invalid JSON" in text
     assert "RESULT: FAILED" in text
+
+
+@patch("tools.lotl.published_validate.fetch_published")
+def test_json_binding_rejects_xml_at_tl_url_json(
+    mock_fetch, sample_tl_entry: TLEntry
+) -> None:
+    mock_fetch.return_value = (PID_XML, "application/xml", None)
+    sample_tl_entry.tl_url = "https://example.com/tl.json"
+    sample_tl_entry.tl_url_json = "https://example.com/tl.json"
+    sample_tl_entry.tl_url_xml = None
+    errors = validate_entry_publications(sample_tl_entry, verify_crypto=False)
+    assert any("tl_url_json must point to a JSON/JAdES" in e for e in errors)
+
+
+def test_json_binding_require_env(sample_tl_entry: TLEntry, monkeypatch) -> None:
+    monkeypatch.setenv("LOTL_REQUIRE_JSON_BINDING", "1")
+    sample_tl_entry.tl_url = "https://example.com/tl.xml"
+    sample_tl_entry.tl_url_json = None
+    sample_tl_entry.tl_url_xml = "https://example.com/tl.xml"
+    with patch(
+        "tools.lotl.published_validate.fetch_published",
+        return_value=(PID_XML, "application/xml", None),
+    ):
+        errors = validate_entry_publications(sample_tl_entry, verify_crypto=False)
+    assert any("JSON binding requires tl_url_json" in e for e in errors)
 
 
 def test_finding_title_and_hint() -> None:
@@ -318,9 +350,10 @@ def test_run_published_validation_github_annotations(
     assert "::group::" in text
 
 
+@pytest.mark.parametrize("expired", [False, True])
 @patch("tools.lotl.published_validate.fetch_published")
 def test_json_crypto_verify_path(
-    mock_fetch, sample_tl_entry: TLEntry, signing_key_and_cert: tuple[Path, Path]
+    mock_fetch, sample_tl_entry: TLEntry, signing_key_and_cert: tuple[Path, Path], expired: bool
 ) -> None:
     key_path, cert_path = signing_key_and_cert
     payload = {
@@ -336,8 +369,8 @@ def test_json_crypto_verify_path(
                         "uriValue": "http://uri.etsi.org/19602/PIDProviders/schemerules/EU",
                     }
                 ],
-                "ListIssueDateTime": "2026-01-01T00:00:00Z",
-                "NextUpdate": "2026-07-01T00:00:00Z",
+                "ListIssueDateTime": ISSUE,
+                "NextUpdate": (NOW - timedelta(hours=1)).isoformat() if expired else NEXT_UPDATE,
             },
             "TrustedEntitiesList": [
                 {
@@ -365,7 +398,11 @@ def test_json_crypto_verify_path(
     sample_tl_entry.tl_url_xml = None
     sample_tl_entry.tl_url_json = "https://example.com/tl.json"
     errors = validate_entry_publications(sample_tl_entry, verify_crypto=True)
-    assert errors == []
+    if expired:
+        assert any("NextUpdate has expired" in error for error in errors)
+        assert not any("signature verification failed" in error for error in errors)
+    else:
+        assert errors == []
 
 
 @patch("tools.lotl.published_validate.fetch_published")

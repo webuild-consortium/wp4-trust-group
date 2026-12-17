@@ -23,7 +23,11 @@ from tools.lotl.lotl_profile import (
     postal_address_errors,
     scheme_name_errors,
 )
-from tools.lotl.settings import LOTL_LOTE_TYPE_URI, TL_TYPE_TO_REFERENCE_URI
+from tools.lotl.settings import (
+    LOTL_LOTE_TYPE_URI,
+    LOTL_SCHEME_RULES_URI,
+    TL_TYPE_TO_REFERENCE_URI,
+)
 
 _SUBSET_NAME = "1960201_lote_lotl_subset.schema.json"
 _OPTIONAL_OFFICIAL = "1960201_json_schema.json"
@@ -113,6 +117,8 @@ def _validate_list_and_scheme(s: Any) -> list[str]:
         "LoTEType",
         "SchemeOperatorName",
         "SchemeOperatorAddress",
+        "SchemeTypeCommunityRules",
+        "PolicyOrLegalNotice",
         "ListIssueDateTime",
         "NextUpdate",
     ):
@@ -132,6 +138,43 @@ def _validate_list_and_scheme(s: Any) -> list[str]:
         )
     if not s.get("SchemeOperatorName"):
         err.append("SchemeOperatorName must be a non-empty name set")
+    rules = s.get("SchemeTypeCommunityRules")
+    if not isinstance(rules, list) or not rules:
+        err.append(
+            "SchemeTypeCommunityRules must be a non-empty array "
+            "(TS 119 602 Table 1 explicit scheme / issue #174)"
+        )
+    else:
+        rule_uris = []
+        for i, item in enumerate(rules):
+            if isinstance(item, dict) and item.get("uriValue"):
+                rule_uris.append(str(item["uriValue"]))
+            elif isinstance(item, str) and item.strip():
+                rule_uris.append(item.strip())
+            else:
+                err.append(
+                    f"SchemeTypeCommunityRules[{i}] must carry uriValue "
+                    "(NonEmptyMultiLangURI)"
+                )
+        if rule_uris and LOTL_SCHEME_RULES_URI not in rule_uris:
+            err.append(
+                f"SchemeTypeCommunityRules must include {LOTL_SCHEME_RULES_URI!r}"
+            )
+    policy = s.get("PolicyOrLegalNotice")
+    if not isinstance(policy, list) or not policy:
+        err.append(
+            "PolicyOrLegalNotice must be a non-empty array "
+            "(TS 119 602 Table 1 explicit scheme / issue #174)"
+        )
+    else:
+        for i, item in enumerate(policy):
+            if not isinstance(item, dict):
+                err.append(f"PolicyOrLegalNotice[{i}] must be an object")
+                continue
+            if not item.get("LoTELegalNotice") and not item.get("LoTEPolicy"):
+                err.append(
+                    f"PolicyOrLegalNotice[{i}] must include LoTELegalNotice or LoTEPolicy"
+                )
     err.extend(
         _validate_datetime_utc(s.get("ListIssueDateTime", ""), "ListIssueDateTime")
     )

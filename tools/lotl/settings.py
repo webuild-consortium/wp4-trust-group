@@ -54,6 +54,22 @@ TL_TYPE_TO_REFERENCE_URI = {
 # National TS 119 612 XML Trusted Lists (not TS 119 602 LoTE / Annex H).
 TS_119_612_TL_TYPES = frozenset({"qeaa-provider", "eaa-provider"})
 
+# TS 119 602 Annex D/E/F/G/I: normative binding is JSON + JAdES (not XML).
+# Annex H (pub-eaa-provider) may use XML or JSON. When publishers set
+# ``tl_url_json``, WP4 published validation expects that URL to be present.
+TS_119_602_JSON_BINDING_TL_TYPES = frozenset(
+    {
+        "pid-provider",
+        "wallet-provider",
+        "wrpac-provider",
+        "wrprc-provider",
+        "ebwoid-provider",
+    }
+)
+
+# TS 119 602 explicit-scheme XML namespace (Annex A.2.1 / 1960201 XSD).
+NS_LOTE = "http://uri.etsi.org/019602/v1#"
+
 # ETSI TS 119 612 clause 5.5.1.1 — how EAA vs QEAA vs Pub-EAA are distinguished
 # on a national TSL (same TSLType EUgeneric).
 SVC_TYPE_EAA = "http://uri.etsi.org/TrstSvc/Svctype/EAA"
@@ -92,6 +108,13 @@ LOTL_HISTORICAL_INFORMATION_PERIOD = 65535
 # Clause 5.3.10. Also the "CC:" prefix of the scheme name (clause 5.3.6).
 LOTL_SCHEME_TERRITORY = "EU"
 
+# Must match the LoTL signing certificate Subject O (TS 119 602 §6.8.0 / profile §8.3).
+# Override with LOTL_SCHEME_OPERATOR_NAME when rotating the signer.
+LOTL_SCHEME_OPERATOR_NAME = os.environ.get(
+    "LOTL_SCHEME_OPERATOR_NAME", "WP4 Trust Registry Group"
+)
+LOTL_SCHEME_NAME = os.environ.get("LOTL_SCHEME_NAME", "WP4 List of Trusted Lists")
+
 # Scheme operator contact (clause 5.3.5). Override with the LOTL_OPERATOR_* environment variables.
 LOTL_OPERATOR_EMAIL = os.environ.get("LOTL_OPERATOR_EMAIL", "wp4-trust@example.org")
 LOTL_OPERATOR_WEBSITE = os.environ.get(
@@ -116,6 +139,7 @@ POINTER_MIME_TYPES = frozenset([MIME_TSL_XML, MIME_LOTE_XML, MIME_LOTE_JSON])
 
 # Output filenames
 LOTL_JSON_FILENAME = "list_of_trusted_lists.json"
+LOTL_JWS_FILENAME = "list_of_trusted_lists.jws"
 LOTL_XML_FILENAME = "list_of_trusted_lists.xml"
 
 # Published LoTL (GitHub Pages) — used by the scheduled expiry check

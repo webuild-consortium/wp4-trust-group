@@ -14,17 +14,20 @@ The **List of Trusted Lists (LoTL)** for the WP4 Trust Infrastructure is publish
 
 **[https://webuild-consortium.github.io/wp4-trust-group/](https://webuild-consortium.github.io/wp4-trust-group/)**
 
-| Format | URL |
-|--------|-----|
-| JSON | [list_of_trusted_lists.json](https://webuild-consortium.github.io/wp4-trust-group/list_of_trusted_lists.json) |
-| XML | [list_of_trusted_lists.xml](https://webuild-consortium.github.io/wp4-trust-group/list_of_trusted_lists.xml) |
+| File | Standard and document type | Parser to use |
+|------|----------------------------|---------------|
+| [list_of_trusted_lists.json](https://webuild-consortium.github.io/wp4-trust-group/list_of_trusted_lists.json) | Legacy compatibility JSON wrapper around the TS 119 602 LoTL; the top-level `signature` member is outside the ETSI JSON schema | Existing compatibility consumer |
+| [list_of_trusted_lists.jws](https://webuild-consortium.github.io/wp4-trust-group/list_of_trusted_lists.jws) | Compact JAdES Baseline B JWS; its attached payload is the TS 119 602 LoTL (`LoTEType` `.../EUListOfTrustedLists`) | Verify as compact JAdES, then parse the payload with a TS 119 602 LoTE parser |
+| [list_of_trusted_lists.xml](https://webuild-consortium.github.io/wp4-trust-group/list_of_trusted_lists.xml) | ETSI TS 119 612 `TrustServiceStatusList` (`TSLType` `.../TSLType/EUlistofthelists`) | TS 119 612 TSL parser |
+
+The `.json` endpoint is retained unchanged for existing consumers. For a schema-conformant TS 119 602 LoTL, use the `.jws` endpoint: it is a three-part compact JWS whose payload is the LoTE JSON. The `.xml` file follows a different standard and document type, not a second serialization of the TS 119 602 list. Its pointers include both TS 119 612 TSLs and TS 119 602 `TrustedEntitiesList` documents; parse each referenced document according to its own type.
 
 During the **WE BUILD MVP (pilot) phase**, the WP4 Trust Infrastructure group acts as **Ecosystem Authority** and **Trusted List Provider** for all participating entities. The LoTL is the trust anchor in the ETSI TS 119 612 model: it references the Trusted Lists for PID Providers, Wallet Providers, and other entity types, enabling Wallet Units and Relying Parties to validate certificates and trust anchors. In the production phase (MVP+), the European Commission and Member State TLPs take over these roles. Registration, notification, and publication responsibilities are described in the [Trust Infrastructure Schema](task2-trust-framework/trust-infrastructure-schema.md). 
 
 **Documentation (by reference)** — automation, contribution, and local tooling:
 
 - **[LoTL automation and TL integration](task4-trust-infrastructure-api/lotl-automation-and-tl-integration.md)** — End-to-end specification: participant Trusted List Providers add `lotl/tl_entries/{tl_type}/{participant_id}.json` via pull request; CI fetches each referenced TL, validates its signature with the supplied trust anchor, and checks ETSI schema; on merge, the signed LoTL is regenerated and published to GitHub Pages. Also covers directory layout, GitHub Actions workflows, published URLs, and acceptance criteria.
-- **[LoTL producer and validator (`tools/lotl`)](tools/lotl/README.md)** — Running the Python producer locally: validating `tl_entries`, generating and signing `list_of_trusted_lists.{json,xml}`, LoTL signing certificate creation, CLI options, and tests.
+- **[LoTL producer and validator (`tools/lotl`)](tools/lotl/README.md)** — Running the Python producer locally: validating `tl_entries`, generating and signing `list_of_trusted_lists.{json,jws,xml}`, LoTL signing certificate creation, CLI options, and tests.
 - **[EUDI Trusted Lists Inspector](task7-testing-validation/README.md#eudi-trusted-lists-inspector)** — Open-source audit/debug tool for LoTL, LoTE, and Trusted Lists ([trust-inspector.credimi.io](https://trust-inspector.credimi.io/)).
 
 To **consume** the published LoTL and participant Trusted Lists in verification flows, see [Trusted List discovery and consumption](task1-use-cases/subtask1-2-trust-registry/trusted-list-discovery-consumption.md).
@@ -105,6 +108,7 @@ Reading paths group documents by the questions or problems they address. Each pa
 
 - **[Consolidated Terms and Entity Definitions](task1-use-cases/terms-and-entities.md)** — Single source for acronyms, key terminology, entity types, WEBUILD-specific entities (Trust Infrastructure Responsible Group), MVP/MVP+ definitions, and policy terms.
 - **[Entities Involved](task2-trust-framework/entities-involved.md)** — Description of entities participating in trust evaluation, the trust registry, and trust infrastructure (aligned with the EUDIW ARF).
+- **[European Business Wallet trust framework](task2-trust-framework/european-business-wallet-trust-framework.md)** — EBW vs EUDI Wallet: owner identification data (EBWOID), LoTE mapping, trust evaluation, and WP4 task split.
 
 ### How do participants join the ecosystem? — Onboarding and registration
 
@@ -113,7 +117,7 @@ Reading paths group documents by the questions or problems they address. Each pa
 - **[Base Onboarding Framework](task1-use-cases/subtask1-1-onboarding/onboarding-base.md)** — Common framework: MVP/MVP+ definitions, Member State requirements, RACI matrix; references use-case-specific documents.
 - **[Relying Party Onboarding (UC-01)](task1-use-cases/subtask1-1-onboarding/relying_party_onboarding.md)** — RP registration use case (National Register — not TL/LoTE-listed), policy acceptance, certificate validation, access control setup.
 - **[PID / EAA Provider Onboarding](task1-use-cases/subtask1-1-onboarding/pid_eaa_provider_onboarding.md)** — PID/Attestation Provider registration, attestation type declaration, access/registration certificate issuance, trust anchor publication, notification to Commission.
-- **[Wallet Provider Onboarding](task1-use-cases/subtask1-1-onboarding/wallet-provider-onboarding.md)** — Wallet Provider registration, wallet instance attestation, security compliance, trust establishment.
+- **[Wallet Provider Onboarding](task1-use-cases/subtask1-1-onboarding/wallet-provider-onboarding.md)** — Wallet Provider registration, wallet instance attestation, security compliance, trust establishment (EUDI Wallet or European Business Wallet).
 - **[WRPAC/WRPRC Authority Onboarding (UC-04)](task1-use-cases/subtask1-1-onboarding/wrpac-wrprc-authority-onboarding.md)** — Access CA and Registration Certificate Provider onboarding.
 - **[Onboarding API](task4-trust-infrastructure-api/onboarding-api/README.md)** — API for participant registration, certificate management, policy management, compliance and audits.
 
@@ -121,6 +125,7 @@ Reading paths group documents by the questions or problems they address. Each pa
 
 - **[Trust Infrastructure Schema](task2-trust-framework/trust-infrastructure-schema.md)** — Schema and processes for registration/onboarding, notification, and Trusted List publication; responsibilities matrix (Registrar vs. EC vs. MS TLP).
 - **[Trusted List Registration Trust Evaluation Matrix](task2-trust-framework/trusted-list-registration-trust-evaluation-matrix.md)** — Requirements matrix for trusted lists, participant registration, and trust evaluation derived from EUDI Wallet ARF Annex 2.
+- **[European Business Wallet trust framework](task2-trust-framework/european-business-wallet-trust-framework.md)** — How EBW Providers, EBWOID issuers, and EBW Units map onto the schema (shared `EUWalletProvidersList`; pilot EBWOID issuer list; `ebwoid-provider` = registrars list).
 
 ### How do participants verify each other’s trustworthiness? — Trust evaluation use cases
 
@@ -131,6 +136,7 @@ Reading paths group documents by the questions or problems they address. Each pa
 - **[Relying Party Intermediary (UC-RPI-01)](task1-use-cases/subtask1-2-trust-registry/relying-party-intermediary-use-case.md)** — Intermediary presents on behalf of another RP; Wallet authenticates the intermediary WRPAC (`Reg_34a`) and displays only the intermediated RP (`RPI_07`).
 - **[Relying Party evaluates presented credentials](task1-use-cases/subtask1-2-trust-registry/relying-party-evaluates-credentials.md)** — RP validates PID and attestation signatures using Trusted Lists.
 - **[Trusted List discovery and consumption](task1-use-cases/subtask1-2-trust-registry/trusted-list-discovery-consumption.md)** — How to obtain and use LoTL and Trusted Lists for validation.
+- **[European Business Wallet trust evaluation (UC-TE-07)](task1-use-cases/subtask1-2-trust-registry/european-business-wallet-trust-evaluation.md)** — Overlay of UC-TE-02–06 when the wallet is an EBW and the core identity is EBWOID.
 - **[Relying Party Verification Guide](task2-trust-framework/relying-party-verification-guide.md)** — 5-minute guide for verifier developers: when to accept or reject a presented PID or attestation, using the WEBUILD LoTL; production differences.
 
 ### How does the wallet discover and verify trust? — Wallet (holder) perspective
@@ -190,6 +196,10 @@ Reading paths group documents by the questions or problems they address. Each pa
   - [Official Document](https://eur-lex.europa.eu/eli/reg/2014/910/oj)
 - **Regulation (EU) 2024/1183** - Amending Regulation (EU) No 910/2014
   - [Official Document](https://eur-lex.europa.eu/eli/reg/2024/1183/oj)
+- **Proposal COM(2025) 838** - European Business Wallets (procedure 2025/0358(COD)); WP4 pilots EBW on the EUDI trust infrastructure until the Regulation and implementing acts exist
+  - [EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0838)
+  - [Council general approach ST 7659/26](https://data.consilium.europa.eu/doc/document/ST-7659-2026-INIT/en/pdf) (9 June 2026)
+  - WP4 interpretation: [EBW trust framework](task2-trust-framework/european-business-wallet-trust-framework.md)
 - **CIR (EU) 2025/848** - Commission Implementing Regulation on the registration of wallet-relying parties
   - [Official Document](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32025R0848)
 - **CIR (EU) 2026/1730** - Amending CIR 2025/848 (standards, intermediary–RP association, certificate profiles, automated WRPRC issuance)

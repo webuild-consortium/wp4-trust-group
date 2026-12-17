@@ -12,6 +12,7 @@ import tempfile
 
 import pytest
 
+from tools.lotl.settings import LOTL_SCHEME_OPERATOR_NAME, LOTL_SCHEME_TERRITORY
 from tools.lotl.tl_entry import TLEntry
 
 
@@ -32,8 +33,8 @@ def make_self_signed_cert_pem(
     now = datetime.datetime.now(datetime.timezone.utc)
     subject = issuer = x509.Name(
         [
-            x509.NameAttribute(NameOID.COUNTRY_NAME, "EU"),
-            x509.NameAttribute(NameOID.ORGANIZATION_NAME, "WP4 Test"),
+            x509.NameAttribute(NameOID.COUNTRY_NAME, LOTL_SCHEME_TERRITORY),
+            x509.NameAttribute(NameOID.ORGANIZATION_NAME, LOTL_SCHEME_OPERATOR_NAME),
             x509.NameAttribute(NameOID.COMMON_NAME, "LoTL Test Cert"),
         ]
     )
@@ -75,8 +76,8 @@ def signing_key_and_cert(tmp_path: Path) -> tuple[Path, Path]:
     key = ec.generate_private_key(ec.SECP256R1())
     pubkey = key.public_key()
     subject = issuer = x509.Name([
-        x509.NameAttribute(NameOID.COUNTRY_NAME, "EU"),
-        x509.NameAttribute(NameOID.ORGANIZATION_NAME, "WP4 Test"),
+        x509.NameAttribute(NameOID.COUNTRY_NAME, LOTL_SCHEME_TERRITORY),
+        x509.NameAttribute(NameOID.ORGANIZATION_NAME, LOTL_SCHEME_OPERATOR_NAME),
         x509.NameAttribute(NameOID.COMMON_NAME, "LoTL Test Signer"),
     ])
     now = datetime.datetime.utcnow()

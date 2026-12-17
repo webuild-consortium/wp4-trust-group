@@ -25,6 +25,8 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.x509.oid import ExtensionOID, ObjectIdentifier
 
+from tools.lotl.settings import LOTL_SCHEME_OPERATOR_NAME, LOTL_SCHEME_TERRITORY
+
 # ETSI id-tsl-kp-tslSigning OID (TS 119 612 clause 5.7.1)
 ID_TSL_KP_TSL_SIGNING = ObjectIdentifier("0.4.0.2231.3.0")
 
@@ -148,14 +150,17 @@ def main() -> int:
     parser.add_argument(
         "--scheme-territory",
         "-t",
-        default="EU",
-        help="Scheme territory (ISO 3166-1 alpha-2, e.g. EU, IT) (default: EU)",
+        default=LOTL_SCHEME_TERRITORY,
+        help=f"Scheme territory (ISO 3166-1 alpha-2, e.g. EU, IT) (default: {LOTL_SCHEME_TERRITORY})",
     )
     parser.add_argument(
         "--scheme-operator-name",
         "-n",
-        default="WP4 Trust Registry Group",
-        help="Scheme operator name for Subject/Issuer O (default: WP4 Trust Registry Group)",
+        default=LOTL_SCHEME_OPERATOR_NAME,
+        help=(
+            "Scheme operator name for Subject/Issuer O "
+            f"(default: {LOTL_SCHEME_OPERATOR_NAME})"
+        ),
     )
     parser.add_argument(
         "--validity-days",

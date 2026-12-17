@@ -2,6 +2,8 @@
 
 This document describes the schema and graphical representation of the EUDI Wallet trust infrastructure. It focuses on three closely related processes: **Registration/Onboarding**, **Notification**, and **Trusted List Publication**, which are separated to align with the Architecture and Reference Framework (ARF). The document is aligned with **ARF v3.0.0**.
 
+European Business Wallet (EBW) Providers use the **Wallet Provider** row of the responsibilities matrix (same `EUWalletProvidersList`). EBWOID issuers onboard as Attestation Providers and, in the WE BUILD pilot, are published on a dedicated EBWOID Providers LoTE. The LoTL folder `ebwoid-provider` is the **registrars/registers** list, not EBWOID issuers. Details: [European Business Wallet in the WP4 Trust Framework](european-business-wallet-trust-framework.md).
+
 ## Overview
 
 The trust infrastructure relies on three distinct but complementary processes:
@@ -397,7 +399,7 @@ sequenceDiagram
 
     rect rgb(255, 230, 230)
         Note over TLP,TL: Phase 3: National non-qualified EAA Provider Trusted List and Member State QTSP Trusted List for QEAA Providers Publication and Notification
-        TLP->>TLP: 8. Compile non-qualified EAA Provider Trusted List<br/>(TS 119 612 TSL; Svctype/EAA)
+        TLP->>TLP: 8. Compile non-qualified EAA Provider Trusted List<br/>(TS 119 612 TSL, Svctype/EAA)
         Note right of TLP: Include trust anchors:<br/>non-qualified EAA Provider keys
         
         TLP->>TL: 9. Sign/Seal & Publish national non-qualified EAA Provider Trusted List and Member State QTSP Trusted List for QEAA Providers<br/>(national extension)

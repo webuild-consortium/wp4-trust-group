@@ -757,8 +757,10 @@ python -m jsonschema lote.json lote-schema.json
 - StatusStartingTime component **shall** be present
 - HistoricalInformationPeriod **shall** be present with value `65535`
 - Next update maximum: 6 months
-- Signature: Compact JAdES Baseline B (JSON) or XAdES Baseline B (XML)
+- Signature: Compact JAdES Baseline B (JSON) or XAdES Baseline B (XML). When XML is used, the document root **must** be `ListOfTrustedEntities` in namespace `http://uri.etsi.org/019602/v1#` with a non-empty `LOTETag` (ETSI `1960201` XSD); do not use outer `TrustedEntitiesList` as the root.
 - Service history uses X509SKI (not X509Certificate)
+
+> **LoTL vs participant LoTE.** The WP4-published **XML LoTL** (`list_of_trusted_lists.xml`) is a TS **119 612** list-of-pointers. Participant lists under Annex D/E/F/G/I are TS **119 602** LoTEs whose **normative** binding is JSON + JAdES. Pilot LoTL pointers may temporarily reference XML LoTE URLs; once a publisher exposes JSON/JAdES, set `tl_url_json` on the entry. Optional CI hard-gate: `LOTL_REQUIRE_JSON_BINDING=1`.
 
 ### 7.3.1 National EAA and QEAA Provider lists (TS 119 612)
 
@@ -798,7 +800,7 @@ For the EUDI Wallet ecosystem, the following extensions are used when configurin
 #### Key Requirements
 - Trust anchors correspond to Access CA material used to validate relying party access certificates.
 - Next update maximum: 6 months.
-- Signature: Compact JAdES Baseline B (JSON) or XAdES Baseline B (XML).
+- **Format / signature (normative):** Compact JAdES Baseline B on the **JSON** schema binding (TS 119 602 Annex F — JSON only).
 - Consumers must validate signature, URI consistency, and service status semantics according to Annex F profile rules.
 
 ### 7.6 WRPRC Providers List (TS 119 602, Annex G)
@@ -814,7 +816,7 @@ For the EUDI Wallet ecosystem, the following extensions are used when configurin
 #### Key Requirements
 - Trust anchors correspond to registration certificate provider material used to validate relying party registration certificates.
 - Next update maximum: 6 months.
-- Signature: Compact JAdES Baseline B (JSON) or XAdES Baseline B (XML).
+- **Format / signature (normative):** Compact JAdES Baseline B on the **JSON** schema binding (TS 119 602 Annex G — JSON only).
 - Consumers must validate signature, URI consistency, and service status semantics according to Annex G profile rules.
 
 ### 7.7 Registrars and Registers List (TS 119 602, Annex I)
@@ -828,38 +830,45 @@ For the EUDI Wallet ecosystem, the following extensions are used when configurin
 
 #### Key Requirements
 - Entries identify authoritative registrars and registers used for relying party registration and entitlement discovery.
-- `ebwoid-provider` in the WP4 LoTL pipeline maps to this profile and LoTE type URI.
+- `ebwoid-provider` in the WP4 LoTL pipeline maps to this profile and LoTE type URI. It does **not** list EBWOID issuers. Those use [§7.8](#78-ebwoid-providers-list-we-build-extension).
 - Next update maximum: 6 months.
-- Signature: Compact JAdES Baseline B (JSON) or XAdES Baseline B (XML).
+- **Format / signature (normative):** Compact JAdES Baseline B on the **JSON** schema binding (TS 119 602 Annex I — JSON only).
+
+### 7.8 EBWOID Providers List (WE BUILD extension)
+
+TS 119 602 v1.1.1 has no Annex for providers of European Business Wallet Owner Identification Data. The pilot profile, including the extension URI `http://uri.etsi.org/19602/LoTEType/EUEBWOIDProvidersList`, is the [EBWOID provider profile](../task1-use-cases/subtask1-1-onboarding/EBWOID-provider-profile.md).
+
+- Planned pipeline folder: `ebwoid-issuer`.
+- Do not publish EBWOID issuers under §7.7 or under folder `ebwoid-provider`.
+- The attestation remains a QEAA or PuB-EAA. This section is the pilot trust-anchor profile, not a replacement of the legal issuance form.
 
 ## 8. Digital Signature Implementation
 
-### 8.1 JAdES Signature (JSON - TS 119 602)
+### 8.1 JAdES Signature (compact JWS - TS 119 602)
 
 #### Requirements
-- **Format**: Compact JAdES Baseline B
+- **Format**: Attached compact JAdES Baseline B JWS, published as `list_of_trusted_lists.jws`
 - **Standard**: ETSI TS 119 182-1
 
 #### Implementation Steps
 1. Create JWS header with algorithm
-2. Build payload (LoTE JSON without signature)
+2. Build the schema-conformant LoTE JSON payload without a top-level signature member
 3. Create JWS signature
 4. Attach certificate chain in `x5c` header
 5. Validate against JAdES Baseline B profile
 
-#### Signature Structure
-```json
-{
-  "protected": {
-    "alg": "ES256",
-    "x5u": "https://example.org/cert.pem"
-  },
-  "signature": "...",
-  "header": {
-    "x5c": ["MIIF..."]
-  }
-}
-```
+The `.jws` file contains the compact serialization `BASE64URL(protected).BASE64URL(payload).BASE64URL(signature)`. The attached payload is the TS 119 602 JSON binding (`{"LoTE": ...}`); consumers verify the JWS before parsing that payload as a LoTE. The existing `.json` endpoint remains available in its legacy compatibility-wrapper format and is not itself valid against the ETSI JSON schema.
+
+For the legacy JSON wrapper and XML lists, the LoTL publication validator
+verifies the list signature and builds a certificate path to the certificate in
+the corresponding LoTL pointer. The embedded chain starts with the signer;
+intermediates may follow, and the trusted certificate need not be embedded.
+A directly trusted signing certificate is also accepted. This check does not
+perform revocation checking or apply service-specific authorization policies.
+It validates list signatures, not WIA signatures or their LoTE authorization.
+The current XAdES dependency may reject signatures that include additional
+certificate digests in `SigningCertificate` or `SigningCertificateV2`, even
+when the certificate path is valid.
 
 ### 8.2 XAdES Signature (XML - TS 119 612/602)
 
@@ -1074,7 +1083,7 @@ Use appropriate JAdES validation library (see section 12).
 - [ ] Service type URIs match Annex F (Issuance / Revocation)
 - [ ] Trust anchors are Access CA certificates used to validate Access Certificates
 - [ ] Next update is within 6 months
-- [ ] Signature is Compact JAdES Baseline B (JSON) or XAdES Baseline B (XML)
+- [ ] Signature is Compact JAdES Baseline B (JSON only per Annex F)
 
 #### WRPRC Providers List
 - [ ] LoTE type URI is `http://uri.etsi.org/19602/LoTEType/EUWRPRCProvidersList`
@@ -1083,16 +1092,23 @@ Use appropriate JAdES validation library (see section 12).
 - [ ] Service type URIs match Annex G (Issuance / Revocation)
 - [ ] Trust anchors are Registration Certificate Provider certificates used to validate registration certificates
 - [ ] Next update is within 6 months
-- [ ] Signature is Compact JAdES Baseline B (JSON) or XAdES Baseline B (XML)
+- [ ] Signature is Compact JAdES Baseline B (JSON only per Annex G)
 
-#### Registrars and Registers List (EBWOID)
+#### Registrars and Registers List (pipeline folder `ebwoid-provider`)
 - [ ] LoTE type URI is `http://uri.etsi.org/19602/LoTEType/EURegistrarsAndRegistersList`
 - [ ] Status determination approach URI is correct
 - [ ] Scheme type/community/rules URI is correct
 - [ ] Service type URI is `http://uri.etsi.org/19602/SvcType/Register`
-- [ ] Entries identify authoritative registrars/registers used for relying-party registration and entitlement discovery
+- [ ] Entries identify authoritative registrars/registers used for relying-party registration and entitlement discovery — **not** EBWOID issuers ([EBW trust framework](../task2-trust-framework/european-business-wallet-trust-framework.md#lotl--lote-mapping-do-not-confuse-the-names))
 - [ ] Next update is within 6 months
-- [ ] Signature is Compact JAdES Baseline B (JSON) or XAdES Baseline B (XML)
+- [ ] Signature is Compact JAdES Baseline B (JSON only per Annex I)
+
+#### EBWOID Providers List (WE BUILD extension; pipeline folder `ebwoid-issuer`)
+- [ ] Profile applied: [EBWOID provider profile](../task1-use-cases/subtask1-1-onboarding/EBWOID-provider-profile.md)
+- [ ] LoTE type URI is `http://uri.etsi.org/19602/LoTEType/EUEBWOIDProvidersList` (not registered in TS 119 602 v1.1.1)
+- [ ] Entries are EBWOID issuers, not registrars, and not PID providers
+- [ ] The list is not published in folder `ebwoid-provider`
+- [ ] Signature is Compact JAdES Baseline B
 
 ## Implementation Checklist
 
@@ -1111,6 +1127,7 @@ Use appropriate JAdES validation library (see section 12).
 - [x] WRPRC Providers profile
 - [ ] Pub-EAA Providers profile
 - [x] Registrars and Registers profile
+- [ ] EBWOID Providers profile (WE BUILD extension; [EBWOID provider profile](../task1-use-cases/subtask1-1-onboarding/EBWOID-provider-profile.md))
 
 ### Signature Implementation
 - [ ] XAdES signature generation (XML)

@@ -18,11 +18,14 @@ from tools.lotl.cert_expiry import (
     certificate_pem_errors,
     certificate_validity_errors,
     check_published_lotl_certificates,
+    check_published_lotl_profile,
     check_tl_entries_certificates,
     load_lotl_json,
     load_x509_certificate,
     run_expiry_checks,
 )
+from tools.lotl.lotl_profile import signing_cert_subject_o_and_c
+from tools.lotl.settings import LOTL_SCHEME_RULES_URI
 from tools.lotl.tests.conftest import make_self_signed_cert_pem
 
 
@@ -36,10 +39,21 @@ def _lotl_with_certs(signing_pem: str, pointer_pem: str) -> dict:
     pointer_b64 = _der_b64(pointer_pem)
     header = json.dumps({"alg": "ES256", "x5c": [signing_b64]})
     protected = base64.urlsafe_b64encode(header.encode()).decode().rstrip("=")
+    cert_o, cert_c = signing_cert_subject_o_and_c(signing_pem)
     return {
         "signature": {"protected": protected, "signature": "x"},
         "LoTE": {
             "ListAndSchemeInformation": {
+                "SchemeOperatorName": [
+                    {"lang": "en", "value": cert_o or "WP4 Trust Registry Group"}
+                ],
+                "SchemeTerritory": cert_c or "EU",
+                "SchemeTypeCommunityRules": [
+                    {"lang": "en", "uriValue": LOTL_SCHEME_RULES_URI}
+                ],
+                "PolicyOrLegalNotice": [
+                    {"LoTELegalNotice": "WP4 List of Trusted Lists"}
+                ],
                 "PointersToOtherLoTE": [
                     {
                         "LoTELocation": "https://example.com/wallet/tl.xml",
@@ -153,6 +167,28 @@ def test_check_tl_entries_missing_trust_anchor(tmp_path: Path) -> None:
 def test_published_lotl_valid(valid_cert_pem: str) -> None:
     lotl = _lotl_with_certs(valid_cert_pem, valid_cert_pem)
     assert check_published_lotl_certificates(lotl) == []
+
+
+def test_published_lotl_profile_rejects_missing_scheme_fields(
+    valid_cert_pem: str,
+) -> None:
+    lotl = _lotl_with_certs(valid_cert_pem, valid_cert_pem)
+    del lotl["LoTE"]["ListAndSchemeInformation"]["SchemeTypeCommunityRules"]
+    del lotl["LoTE"]["ListAndSchemeInformation"]["PolicyOrLegalNotice"]
+    errors = check_published_lotl_profile(lotl)
+    assert any("SchemeTypeCommunityRules" in e for e in errors)
+    assert any("PolicyOrLegalNotice" in e for e in errors)
+
+
+def test_published_lotl_profile_rejects_operator_mismatch(
+    valid_cert_pem: str,
+) -> None:
+    lotl = _lotl_with_certs(valid_cert_pem, valid_cert_pem)
+    lotl["LoTE"]["ListAndSchemeInformation"]["SchemeOperatorName"] = [
+        {"lang": "en", "value": "WE BUILD WP4 Trust Group"}
+    ]
+    errors = check_published_lotl_profile(lotl)
+    assert any("Subject O must match SchemeOperatorName" in e for e in errors)
 
 
 def test_published_lotl_expired_pointer(
