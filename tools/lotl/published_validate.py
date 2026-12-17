@@ -127,14 +127,14 @@ _FIX_HINTS: tuple[tuple[str, str], ...] = (
         "http://uri.etsi.org/019602/v1# with a non-empty LOTETag; then re-sign.",
     ),
     (
-        "LOTETag must be a list-specific URI",
-        "Set LOTETag to a URI that identifies this list (not a generic "
-        "…/LoTETag placeholder); then re-sign.",
-    ),
-    (
         "PointersToOtherLoTE must include a self-pointer",
         "Add PointersToOtherLoTE with LoTELocation equal to this list's "
         "publication URL (and ServiceDigitalIdentities for the list signer).",
+    ),
+    (
+        "PointersToOtherLoTE must not be present",
+        "Remove PointersToOtherLoTE; the Pub-EAA profile (Annex H) forbids it; "
+        "then re-sign.",
     ),
     (
         "SchemeInformationURI must contain",

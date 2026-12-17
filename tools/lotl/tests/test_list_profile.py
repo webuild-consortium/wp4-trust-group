@@ -181,12 +181,28 @@ def test_empty_lote_tag_is_rejected() -> None:
     assert any("LOTETag" in e for e in errors)
 
 
-def test_placeholder_lote_tag_is_rejected() -> None:
+def test_etsi_lote_tag_uri_is_accepted() -> None:
+    # TS 119 602 clause 6.2: the tag marks the document as a LoTE, not which LoTE it is.
     errors = validate_xml_list(
         _xml(lote_tag="http://uri.etsi.org/19602/LoTETag"),
         tl_type="pid-provider",
     )
-    assert any("list-specific URI" in e for e in errors)
+    assert not any("LOTETag" in e for e in errors)
+
+
+@pytest.mark.parametrize("validate", [validate_xml_list, validate_json_list])
+def test_pub_eaa_list_must_not_have_pointers(validate) -> None:
+    def build(url: str | None) -> bytes:
+        if validate is validate_xml_list:
+            return _xml(self_pointer_url=url)
+        return json.dumps(_lote_json(self_pointer_url=url)).encode()
+
+    def pointer_errors(url: str | None) -> list[str]:
+        errors = validate(build(url), tl_type="pub-eaa-provider")
+        return [e for e in errors if "PointersToOtherLoTE" in e]
+
+    assert pointer_errors(None) == []
+    assert any("must not be present" in e for e in pointer_errors("https://example.com/tl"))
 
 
 def test_missing_self_pointer_is_rejected() -> None:
@@ -314,6 +330,7 @@ def test_annex_h_xml_profile_passes() -> None:
             svc=PUB_SVC,
             status=PUB_STATUS,
             hip="65535",
+            self_pointer_url=None,
         ),
         tl_type="pub-eaa-provider",
     )
@@ -661,6 +678,7 @@ def test_json_annex_h_passes_with_hip() -> None:
         svc=PUB_SVC,
         status=PUB_STATUS,
         hip=65535,
+        self_pointer_url=None,
     )
     doc["signature"] = {"protected": header, "signature": "sig"}
     errors = validate_json_list(json.dumps(doc), tl_type="pub-eaa-provider")
