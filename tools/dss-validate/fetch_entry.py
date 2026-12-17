@@ -6,7 +6,11 @@ from __future__ import annotations
 import argparse
 import json
 import pathlib
-import urllib.request
+from urllib.error import URLError
+from urllib.parse import urlparse
+from urllib.request import Request, urlopen
+
+_FETCH_TIMEOUT = 60
 
 
 def main() -> int:
@@ -22,12 +26,21 @@ def main() -> int:
         raise SystemExit(f"Missing tl_url in {args.entry_json}")
     if not isinstance(trust_anchor, str) or "BEGIN CERTIFICATE" not in trust_anchor:
         raise SystemExit(f"Missing trust_anchor PEM in {args.entry_json}")
+    if urlparse(tl_url).scheme not in ("http", "https"):
+        raise SystemExit(f"Refusing non-HTTP(S) tl_url: {tl_url}")
 
     args.out_prefix.parent.mkdir(parents=True, exist_ok=True)
     pem_path = pathlib.Path(str(args.out_prefix) + ".pem")
     xml_path = pathlib.Path(str(args.out_prefix) + ".xml")
     pem_path.write_text(trust_anchor, encoding="utf-8")
-    urllib.request.urlretrieve(tl_url, xml_path)
+
+    req = Request(tl_url, headers={"User-Agent": "WP4-DSS-FetchEntry/1.0"})
+    try:
+        with urlopen(req, timeout=_FETCH_TIMEOUT) as resp:  # nosec B310
+            xml_path.write_bytes(resp.read())
+    except (URLError, TimeoutError, OSError) as exc:
+        raise SystemExit(f"Failed to fetch {tl_url}: {exc}") from exc
+
     print(f"Fetched {tl_url} -> {xml_path} (anchor {pem_path})")
     return 0
 
