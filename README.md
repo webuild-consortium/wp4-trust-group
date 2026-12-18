@@ -137,6 +137,7 @@ Reading paths group documents by the questions or problems they address. Each pa
 - **[Relying Party evaluates presented credentials](task1-use-cases/subtask1-2-trust-registry/relying-party-evaluates-credentials.md)** — RP validates PID and attestation signatures using Trusted Lists.
 - **[Trusted List discovery and consumption](task1-use-cases/subtask1-2-trust-registry/trusted-list-discovery-consumption.md)** — How to obtain and use LoTL and Trusted Lists for validation.
 - **[European Business Wallet trust evaluation (UC-TE-07)](task1-use-cases/subtask1-2-trust-registry/european-business-wallet-trust-evaluation.md)** — Overlay of UC-TE-02–06 when the wallet is an EBW and the core identity is EBWOID.
+- **[Relying Party Verification Guide](task2-trust-framework/relying-party-verification-guide.md)** — 5-minute guide for verifier developers: when to accept or reject a presented PID or attestation, using the WEBUILD LoTL; production differences.
 
 ### How does the wallet discover and verify trust? — Wallet (holder) perspective
 
