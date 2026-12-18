@@ -6,6 +6,8 @@ import binascii
 from cryptography import x509
 from OpenSSL import crypto
 
+from tools.lotl.cert_revocation import check_path_revocation
+
 
 def decode_certificate_chain(encoded_certs: list[str]) -> list[x509.Certificate]:
     """Decode base64 DER certificates, with the signing certificate first."""
@@ -23,7 +25,11 @@ def decode_certificate_chain(encoded_certs: list[str]) -> list[x509.Certificate]
 def validate_certificate_chain(
     chain: list[x509.Certificate], trust_anchor_pem: str | bytes
 ) -> None:
-    """Validate a signing certificate and intermediates to the configured anchor."""
+    """Validate a signing certificate and intermediates to the configured anchor.
+
+    After RFC 5280 path validation, CS-018 CRT-TV-04 requires a CRL or OCSP
+    check of every certificate in the path except the trust anchor.
+    """
     if not chain:
         raise ValueError("No signing certificate in signature")
     if isinstance(trust_anchor_pem, str):
@@ -40,3 +46,7 @@ def validate_certificate_chain(
         ).verify_certificate()
     except crypto.X509StoreContextError as exc:
         raise ValueError(f"Certificate chain validation failed: {exc}") from exc
+    try:
+        check_path_revocation(chain, anchor)
+    except ValueError as exc:
+        raise ValueError(f"Certificate revocation check failed: {exc}") from exc

@@ -18,6 +18,15 @@ from tools.lotl.xades_signer import sign_xml
 from tools.lotl.xml_generator import generate_lotl_xml
 
 
+@pytest.fixture(autouse=True)
+def _path_tests_skip_live_revocation(monkeypatch):
+    """Path-construction tests do not exercise CRL/OCSP; see test_cert_revocation.py."""
+    monkeypatch.setattr(
+        "tools.lotl.cert_chain.check_path_revocation",
+        lambda chain, trust_anchor, now=None: None,
+    )
+
+
 def make_cert(name, *, issuer=None, ca=False, path_length=None, expired=False):
     key = ec.generate_private_key(ec.SECP256R1())
     subject = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, name)])

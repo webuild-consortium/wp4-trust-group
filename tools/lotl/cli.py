@@ -60,8 +60,10 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help=(
             "Validate local tl_entries, then fetch every published TL/LoTE and "
-            "enforce the WP4/ETSI signature and list profile (blocks CI on "
-            "XPath Filter 2.0, wrong list type URIs, missing JAdES/XAdES, …)"
+            "enforce the WP4/ETSI signature and list profile, including "
+            "CS-018 CRT-TV-04 CRL/OCSP checks of the list-signature path "
+            "(blocks CI on XPath Filter 2.0, wrong list type URIs, missing "
+            "JAdES/XAdES, revoked certificates, …)"
         ),
     )
     parser.add_argument(

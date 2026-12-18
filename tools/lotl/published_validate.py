@@ -76,6 +76,19 @@ _FIX_HINTS: tuple[tuple[str, str], ...] = (
         "ds:Reference (EN 319 132-1 Table 2). A KeyInfo reference is optional.",
     ),
     (
+        "revocation check failed",
+        "CS-018 CRT-TV-04: every list-signature certificate except the trust anchor "
+        "must have a reachable CRL distribution point or OCSP location, and must not be revoked.",
+    ),
+    (
+        "is revoked according to",
+        "Replace or withdraw the revoked list-signing certificate before LoTL publication.",
+    ),
+    (
+        "revocation status of certificate",
+        "Publish a current CRL or OCSP responder at the location in the certificate, then retry.",
+    ),
+    (
         "signature verification failed",
         "The certificate in lotl/tl_entries trust_anchor must verify the published signature.",
     ),
@@ -191,6 +204,10 @@ def finding_title(message: str) -> str:
         return "Empty trusted-entity list"
     if "at least 2 ds:reference" in lowered:
         return "XAdES Baseline B needs two ds:Reference elements"
+    if "revocation check failed" in lowered or "is revoked according to" in lowered:
+        return "Certificate revocation check failed"
+    if "revocation status of certificate" in lowered:
+        return "Certificate revocation status unavailable"
     if "signature verification failed" in lowered:
         return "Signature does not verify"
     if "jades" in lowered:

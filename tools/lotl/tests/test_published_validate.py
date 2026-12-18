@@ -326,6 +326,28 @@ def test_finding_title_and_hint() -> None:
     )
     assert finding_title("something unexpected") == "Profile violation"
     assert "implementation profile" in finding_hint("something unexpected")
+    assert finding_title(
+        "XML signature verification failed: Certificate revocation check failed: "
+        "certificate CN=leaf is revoked according to CRL"
+    ) == "Certificate revocation check failed"
+    assert "CRT-TV-04" in finding_hint(
+        "XML signature verification failed: Certificate revocation check failed: "
+        "certificate CN=leaf is revoked according to CRL"
+    )
+    assert "revoked list-signing certificate" in finding_hint(
+        "certificate CN=leaf is revoked according to CRL"
+    )
+    assert "CRT-TV-04" in finding_hint(
+        "JSON signature verification failed: Certificate revocation check failed: "
+        "certificate CN=leaf has no CRL distribution point or OCSP location"
+    )
+    assert finding_title(
+        "JSON signature verification failed: Certificate revocation check failed: "
+        "revocation status of certificate CN=leaf cannot be obtained via CRL"
+    ) == "Certificate revocation check failed"
+    assert "CRL or OCSP responder" in finding_hint(
+        "revocation status of certificate CN=leaf cannot be obtained via OCSP"
+    )
 
 
 def test_run_published_validation_github_annotations(
