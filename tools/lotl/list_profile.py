@@ -14,6 +14,7 @@ import json
 from calendar import monthrange
 from datetime import datetime, timezone
 from typing import Any
+from urllib.parse import urlsplit, urlunsplit
 
 from lxml import etree  # nosec B410
 
@@ -25,6 +26,9 @@ from tools.lotl.settings import (
     TL_TYPE_TO_REFERENCE_URI,
 )
 from tools.lotl.xml_safe import safe_fromstring
+
+# TS 119 602 Table H.1: "The PointersToOtherLoTE component shall not be present."
+NO_SELF_POINTER_TL_TYPES = frozenset({"pub-eaa-provider"})
 
 ENVELOPED_SIGNATURE_URI = "http://www.w3.org/2000/09/xmldsig#enveloped-signature"
 EXCLUSIVE_C14N_URI = "http://www.w3.org/2001/10/xml-exc-c14n#"
@@ -508,7 +512,82 @@ def _namespace_uri(tag: str) -> str:
     return ""
 
 
-def _validate_lote_xml_structure(root: etree._Element) -> list[str]:
+def _normalize_publication_url(url: str) -> str:
+    """Compare LoTELocation to the fetched publication URL."""
+    parts = urlsplit((url or "").strip())
+    path = parts.path.rstrip("/")
+    return urlunsplit((parts.scheme.lower(), parts.netloc.lower(), path, "", ""))
+
+
+def _lote_locations_xml(root: etree._Element) -> list[str]:
+    locations: list[str] = []
+    for el in root.iter():
+        if _local_name(el.tag) != "LoTELocation":
+            continue
+        text = (el.text or "").strip()
+        if text:
+            locations.append(text)
+    return locations
+
+
+def _scheme_information_uris_xml(root: etree._Element) -> list[str]:
+    uris: list[str] = []
+    for el in root.iter():
+        if _local_name(el.tag) != "SchemeInformationURI":
+            continue
+        for child in el.iter():
+            if _local_name(child.tag) not in {"URI", "uriValue"}:
+                continue
+            text = (child.text or "").strip()
+            if text:
+                uris.append(text)
+            attr = child.get("uriValue")
+            if attr and str(attr).strip():
+                uris.append(str(attr).strip())
+    return uris
+
+
+def _check_lote_publication_fields(
+    *,
+    tl_type: str,
+    scheme_information_uris: list[str],
+    lote_locations: list[str],
+    publication_url: str = "",
+) -> list[str]:
+    """WP4 profile gates for #165: SchemeInformationURI and self-pointer."""
+    errors: list[str] = []
+    if not scheme_information_uris:
+        errors.append(
+            "SchemeInformationURI must contain at least one non-empty URI "
+            "(TS 119 602 clause 6.3.7)"
+        )
+
+    if tl_type in NO_SELF_POINTER_TL_TYPES:
+        if lote_locations:
+            errors.append(
+                "PointersToOtherLoTE must not be present in a Pub-EAA providers "
+                "list (TS 119 602 Table H.1)"
+            )
+    elif not lote_locations:
+        errors.append(
+            "PointersToOtherLoTE must include a self-pointer with LoTELocation "
+            "(TS 119 602 clause 6.3.13; required by WP4 profile / issue #165)"
+        )
+    elif publication_url:
+        target = _normalize_publication_url(publication_url)
+        if target and not any(
+            _normalize_publication_url(loc) == target for loc in lote_locations
+        ):
+            errors.append(
+                "PointersToOtherLoTE must include a self-pointer whose "
+                f"LoTELocation matches the publication URL {publication_url!r}"
+            )
+    return errors
+
+
+def _validate_lote_xml_structure(
+    root: etree._Element, *, tl_type: str, publication_url: str = ""
+) -> list[str]:
     """TS 119 602 Annex A.2.1 structural checks beyond URI/profile tables."""
     errors: list[str] = []
     ns = _namespace_uri(root.tag)
@@ -540,10 +619,21 @@ def _validate_lote_xml_structure(root: etree._Element) -> list[str]:
                 "NonEmptyNormalizedString)"
             )
             break
+
+    errors.extend(
+        _check_lote_publication_fields(
+            tl_type=tl_type,
+            scheme_information_uris=_scheme_information_uris_xml(root),
+            lote_locations=_lote_locations_xml(root),
+            publication_url=publication_url,
+        )
+    )
     return errors
 
 
-def validate_xml_list(xml_bytes: bytes, *, tl_type: str) -> list[str]:
+def validate_xml_list(
+    xml_bytes: bytes, *, tl_type: str, publication_url: str = ""
+) -> list[str]:
     """Validate a published XML TL/LoTE against the WP4/ETSI profile."""
     try:
         root = safe_fromstring(xml_bytes)
@@ -553,7 +643,11 @@ def validate_xml_list(xml_bytes: bytes, *, tl_type: str) -> list[str]:
     errors = _validate_xml_signatures(root)
     root_local = _local_name(root.tag)
     if tl_type not in TS_119_612_TL_TYPES:
-        errors.extend(_validate_lote_xml_structure(root))
+        errors.extend(
+            _validate_lote_xml_structure(
+                root, tl_type=tl_type, publication_url=publication_url
+            )
+        )
     lote_type = _first_text(root, "LoTEType")
     tsl_type = _first_text(root, "TSLType")
     list_type = tsl_type if tl_type in TS_119_612_TL_TYPES else (lote_type or tsl_type)
@@ -674,7 +768,40 @@ def _validate_json_signature(doc: dict[str, Any]) -> list[str]:
     return errors
 
 
-def validate_json_list(raw: bytes | str, *, tl_type: str) -> list[str]:
+def _scheme_information_uris_json(lasi: dict[str, Any]) -> list[str]:
+    uris: list[str] = []
+    raw = lasi.get("SchemeInformationURI")
+    if not isinstance(raw, list):
+        return uris
+    for item in raw:
+        if isinstance(item, str) and item.strip():
+            uris.append(item.strip())
+        elif isinstance(item, dict):
+            for key in ("uriValue", "URI", "value"):
+                val = item.get(key)
+                if isinstance(val, str) and val.strip():
+                    uris.append(val.strip())
+                    break
+    return uris
+
+
+def _lote_locations_json(lasi: dict[str, Any]) -> list[str]:
+    locations: list[str] = []
+    ptrs = lasi.get("PointersToOtherLoTE")
+    if not isinstance(ptrs, list):
+        return locations
+    for ptr in ptrs:
+        if not isinstance(ptr, dict):
+            continue
+        loc = ptr.get("LoTELocation")
+        if isinstance(loc, str) and loc.strip():
+            locations.append(loc.strip())
+    return locations
+
+
+def validate_json_list(
+    raw: bytes | str, *, tl_type: str, publication_url: str = ""
+) -> list[str]:
     """Validate a published JSON LoTE against the WP4/ETSI profile."""
     if tl_type in TS_119_612_TL_TYPES:
         label = (
@@ -718,6 +845,14 @@ def validate_json_list(raw: bytes | str, *, tl_type: str) -> list[str]:
         else ""
     )
 
+    errors.extend(
+        _check_lote_publication_fields(
+            tl_type=tl_type,
+            scheme_information_uris=_scheme_information_uris_json(lasi),
+            lote_locations=_lote_locations_json(lasi),
+            publication_url=publication_url,
+        )
+    )
     errors.extend(
         _check_common_profile(
             tl_type=tl_type,
@@ -777,7 +912,9 @@ def validate_published_document(
     """
     fmt = detect_list_format(content, url=url, content_type=content_type)
     if fmt == "xml":
-        errors = validate_xml_list(content, tl_type=tl_type)
+        errors = validate_xml_list(
+            content, tl_type=tl_type, publication_url=url
+        )
         if tl_type not in TS_119_612_TL_TYPES:
             from tools.lotl.lote_xml_validate import (  # local import avoids cycles
                 validate_lote_against_xsd,
@@ -786,7 +923,9 @@ def validate_published_document(
             errors.extend(validate_lote_against_xsd(content))
         return errors
     if fmt == "json":
-        return validate_json_list(content, tl_type=tl_type)
+        return validate_json_list(
+            content, tl_type=tl_type, publication_url=url
+        )
     return [
         "Could not determine published list format (expected XML Trusted List / "
         f"LoTE or JSON LoTE); content-type={content_type!r} url={url!r}"

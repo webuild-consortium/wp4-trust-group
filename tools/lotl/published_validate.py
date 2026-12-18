@@ -127,6 +127,21 @@ _FIX_HINTS: tuple[tuple[str, str], ...] = (
         "http://uri.etsi.org/019602/v1# with a non-empty LOTETag; then re-sign.",
     ),
     (
+        "PointersToOtherLoTE must include a self-pointer",
+        "Add PointersToOtherLoTE with LoTELocation equal to this list's "
+        "publication URL (and ServiceDigitalIdentities for the list signer).",
+    ),
+    (
+        "PointersToOtherLoTE must not be present",
+        "Remove PointersToOtherLoTE; the Pub-EAA profile (Annex H) forbids it; "
+        "then re-sign.",
+    ),
+    (
+        "SchemeInformationURI must contain",
+        "Publish SchemeInformationURI with at least one URI for scheme/list "
+        "information (clause 6.3.7).",
+    ),
+    (
         "Name' must have no element children",
         "Encode Name as text with xml:lang, e.g. <Name xml:lang=\"en\">…</Name> "
         "(no NonEmptyNormalizedString child).",

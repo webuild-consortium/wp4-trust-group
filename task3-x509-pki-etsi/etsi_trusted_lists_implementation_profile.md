@@ -757,7 +757,7 @@ python -m jsonschema lote.json lote-schema.json
 - StatusStartingTime component **shall** be present
 - HistoricalInformationPeriod **shall** be present with value `65535`
 - Next update maximum: 6 months
-- Signature: Compact JAdES Baseline B (JSON) or XAdES Baseline B (XML). When XML is used, the document root **must** be `ListOfTrustedEntities` in namespace `http://uri.etsi.org/019602/v1#` with a non-empty `LOTETag` (ETSI `1960201` XSD); do not use outer `TrustedEntitiesList` as the root.
+- Signature: Compact JAdES Baseline B (JSON) or XAdES Baseline B (XML). When XML is used, the document root **must** be `ListOfTrustedEntities` in namespace `http://uri.etsi.org/019602/v1#` with a non-empty `LOTETag` (ETSI `1960201` XSD; the LoTE Tag URI of section 3.10); do not use outer `TrustedEntitiesList` as the root. Published LoTEs must also include `SchemeInformationURI`. Lists under Annex D/E/F/G/I must include a `PointersToOtherLoTE` self-pointer whose `LoTELocation` matches the publication URL; in a Pub-EAA providers list (Annex H) `PointersToOtherLoTE` **shall not** be present.
 - Service history uses X509SKI (not X509Certificate)
 
 > **LoTL vs participant LoTE.** The WP4-published **XML LoTL** (`list_of_trusted_lists.xml`) is a TS **119 612** list-of-pointers. Participant lists under Annex D/E/F/G/I are TS **119 602** LoTEs whose **normative** binding is JSON + JAdES. Pilot LoTL pointers may temporarily reference XML LoTE URLs; once a publisher exposes JSON/JAdES, set `tl_url_json` on the entry. Optional CI hard-gate: `LOTL_REQUIRE_JSON_BINDING=1`.
