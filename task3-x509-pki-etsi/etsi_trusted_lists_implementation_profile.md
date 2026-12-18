@@ -737,6 +737,18 @@ python -m jsonschema lote.json lote-schema.json
 - Next update maximum: 6 months
 - Signature: Compact JAdES Baseline B
 
+#### ServiceUniqueIdentifier value (WE BUILD)
+
+Annex E uses `ServiceUniqueIdentifier` for the reference number of the wallet solution that the Commission publishes in the Official Journal (Article 5d of Regulation (EU) No 910/2014). The Trusted List Provider takes the value from the Wallet Provider's onboarding data ([UC-03, Data to be provided](../task1-use-cases/subtask1-1-onboarding/wallet-provider-onboarding.md)). It does not query a registry for it; registry integration is out of scope ([LoTL automation](../task4-trust-infrastructure-api/lotl-automation-and-tl-integration.md) §1).
+
+| Situation | `ServiceUniqueIdentifier` value |
+|-----------|---------------------------------|
+| [MVP] Pilot: no Official Journal reference exists for any wallet solution yet | `not available` |
+| [MVP+] The onboarding data holds the unique reference of the wallet solution (CIR 2025/849 Annex 2(a)) | That reference |
+| [MVP+] The onboarding data holds no reference | `not provided` |
+
+Every wallet solution service carries the extension, so the list meets the Annex E requirement that it is used. `not available` and `not provided` are WE BUILD placeholders, not URIs as clause 6.6.9.1 requires. They are replaced by the reference once it exists.
+
 ### 7.3 Pub-EAA Providers List (TS 119 602, Annex H)
 
 **Scope**: Annex H defines the LoTE profile for **Pub-EAA Providers** (EC-compiled list). It does **not** define a LoTE type for national non-qualified EAA or QEAA providers. Those providers appear on **TS 119 612** national Trusted Lists (see §7.3.1).

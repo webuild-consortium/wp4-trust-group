@@ -22,6 +22,8 @@ The folder name **`ebwoid-provider` is a WE BUILD pipeline label**. It maps to E
 
 **`ebwoid-issuer`** is the planned folder for the pilot EBWOID Providers LoTE ([profile](../task1-use-cases/subtask1-1-onboarding/EBWOID-provider-profile.md)). The type URI is a WE BUILD extension. The folder is **not** created in this change, and `tools/lotl/settings.py` does not yet list it in `VALID_TL_TYPES`. Eight providers are already listed on the operational pilot list. EBWOID remains a QEAA or PuB-EAA; the legal issuance path is still `qeaa-provider` / `pub-eaa-provider`. EBW Wallet Providers share **`wallet-provider` / `EUWalletProvidersList`** with EUDI Wallet Providers. See [EBW trust framework](../task2-trust-framework/european-business-wallet-trust-framework.md).
 
+**`wallet-provider` is a separate LoTE.** Wallet providers are listed in the Wallet Providers List (`EUWalletProvidersList`, TS 119 602 Annex E, [profile](../task3-x509-pki-etsi/etsi_trusted_lists_implementation_profile.md) §7.2), not in the LoTL itself. As for every other type, the LoTL only references the URL of the list that the TLP publishes. That list carries the Annex E `ServiceUniqueIdentifier` extension; profile §7.2 says where its value comes from.
+
 For **PuB-EAA**, **`referencedListTypeUri` is Annex H / `EUPubEAAProvidersList`**. For **non-qualified EAA** and **QEAA**, the pointer URI is the same national **TS 119 612** `TSLType/EUgeneric`; consumers disambiguate by **ServiceTypeIdentifier** (`Svctype/EAA` vs `Svctype/EAA/Q`), not by reusing the Pub-EAA LoTE type. CI **must** validate each `tl_url` against the applicable format (LoTE JSON/XML vs TS 119 612 XML).
 
 ## Process Overview

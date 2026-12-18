@@ -157,7 +157,7 @@ COM(2025) 838 Art. 6, as it bears on WP4 trust evaluation. Evidence for the wall
 | `wrpac-provider` / `wrprc-provider` | Annex F / G | RPs (including EBW-as-RP) | Partial exemplars |
 | `ebwoid-provider` | **`EURegistrarsAndRegistersList`** (Annex I) | Registrar/register discovery | **Schema only** — no live entries; folder name is **not** an EBWOID provider list |
 
-`ServiceUniqueIdentifier` on the Wallet Provider LoTE is the CIR 2025/849 unique reference for the **wallet solution**. Provenance (onboarding file vs registry) is still open ([#90 Q3](https://github.com/webuild-consortium/wp4-trust-group/issues/90), [#69](https://github.com/webuild-consortium/wp4-trust-group/issues/69)).
+`ServiceUniqueIdentifier` on the Wallet Provider LoTE is the CIR 2025/849 unique reference for the **wallet solution**. It comes from the Wallet Provider's onboarding data, not from a registry query; while no reference exists, the list says `not available` or `not provided` ([implementation profile](../task3-x509-pki-etsi/etsi_trusted_lists_implementation_profile.md) §7.2, [#90](https://github.com/webuild-consortium/wp4-trust-group/issues/90)).
 
 ## What this repository already covers
 
