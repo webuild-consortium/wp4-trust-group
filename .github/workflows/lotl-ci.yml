@@ -54,7 +54,7 @@ jobs:
         run: |
           pytest tools/lotl/tests/ -v --cov=tools.lotl --cov-report=term-missing --cov-fail-under=90
 
-      - name: Validate published TLs/LoTEs against WP4/ETSI profile
+      - name: Validate published TLs/LoTEs against WP4/ETSI profile (incl. CRT-TV-04 CRL/OCSP)
         env:
           PYTHONUNBUFFERED: "1"
         run: |
