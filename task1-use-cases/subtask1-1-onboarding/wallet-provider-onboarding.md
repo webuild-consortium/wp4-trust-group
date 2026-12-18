@@ -133,7 +133,7 @@ The Wallet Provider must provide the following when requesting onboarding. [MVP]
 - URI of the Wallet Solution's status list entry (optional)
 - Details on associated body, if applicable
 - X.509 certificate signing request (required for issuance of the wallet solution certificate; certificate profile and issuance process: [Task 3 - X.509 PKI with ETSI Alignments](../../task3-x509-pki-etsi/README.md), [ETSI EN 319 412-6](https://www.etsi.org/deliver/etsi_en/319400_319499/31941206/01.00.00_20/en_31941206v010000c.pdf) section 5; Trusted List entry includes the issued certificate per [ETSI TS 119 602](https://www.etsi.org/deliver/etsi_ts/119600_119699/119602/01.01.01_60/ts_119602v010101p.pdf))
-- Unique reference identifier of the wallet solution (optional; [MVP+] per CIR 2025/849 Annex 2(a))
+- Unique reference identifier of the wallet solution (optional; [MVP+] per CIR 2025/849 Annex 2(a)). The Trusted List carries it as `ServiceUniqueIdentifier`; without it the list says `not provided` ([MVP]: `not available`). See [ETSI Trusted Lists Implementation Profile](../../task3-x509-pki-etsi/etsi_trusted_lists_implementation_profile.md) §7.2.
 
 ## Main Flow
 
