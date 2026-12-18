@@ -115,25 +115,27 @@ See [RACI Matrix](onboarding-base.md#raci-matrix) in the base document for RACI 
 
 ### Data to be provided
 
-The Wallet Provider must provide the following when requesting onboarding. [MVP]: submitted via the form provided by the Trust Infrastructure Responsible Group; [MVP+]: as required by the Supervisory Body and the regulations below. Normative: [Regulation (EU) 2024/1183](https://eur-lex.europa.eu/eli/reg/2024/1183/oj/eng) (wallet providers, Trusted Lists, Article 22(3)); [CIR 2024/2981](https://data.europa.eu/eli/reg_impl/2024/2981/oj) (conformity assessment, certification of EUDI Wallets); [CIR 2025/849](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202500849) (unique reference identifier per Annex 2(a), wallet solution data). Technical: [ETSI TS 119 602 v1.1.1](https://www.etsi.org/deliver/etsi_ts/119600_119699/119602/01.01.01_60/ts_119602v010101p.pdf) (Trusted List structure, wallet solution service entries); [ETSI Trusted Lists Implementation Profile](../../task3-x509-pki-etsi/etsi_trusted_lists_implementation_profile.md) (Wallet Provider Trusted List data model).
+The Wallet Provider must provide the following when requesting onboarding. [MVP]: submitted via the form provided by the Trust Infrastructure Responsible Group; [MVP+]: as required by the Supervisory Body and the regulations below. Normative: [Regulation (EU) 2024/1183](https://eur-lex.europa.eu/eli/reg/2024/1183/oj/eng) (wallet providers, Trusted Lists, Article 22(3)); [CIR 2024/2981](https://data.europa.eu/eli/reg_impl/2024/2981/oj) (conformity assessment, certification of EUDI Wallets); [CIR 2024/2980](https://eur-lex.europa.eu/eli/reg_impl/2024/2980/oj) (information on wallet providers notified to the Commission, Annex II §2); [CIR 2025/849](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202500849) (unique reference identifier per Annex 2(a), wallet solution data). Technical: [ETSI TS 119 602 v1.1.1](https://www.etsi.org/deliver/etsi_ts/119600_119699/119602/01.01.01_60/ts_119602v010101p.pdf) (Trusted List structure, wallet solution service entries); [ETSI Trusted Lists Implementation Profile](../../task3-x509-pki-etsi/etsi_trusted_lists_implementation_profile.md) (Wallet Provider Trusted List data model).
+
+The source in brackets after each item names the legal requirement and the ETSI TS 119 602 Annex E component that publishes the item. The [traceability table](../../task3-x509-pki-etsi/etsi_trusted_lists_implementation_profile.md#normative-sources-of-the-published-wallet-information) in the implementation profile §7.2 adds the ARF and EC TS02 references.
 
 *About the Wallet Provider (legal entity):*
-- Legal name of the wallet provider
-- Trade name (including EUID where applicable)
-- Legal address
-- Country (Member State) in which the Wallet Provider is registered
-- URI to terms and conditions
-- Statement whether the Wallet Provider is a QTSP
-- Statement whether the Wallet Provider is a single-person company
+- Legal name of the wallet provider (CIR 2024/2980 Annex II §2(1)(a); `TEName`, Table E.2)
+- Trade name (including EUID where applicable) (CIR 2024/2980 Annex II §2(1)(b); `TETradeName`, Table E.2)
+- Legal address (CIR 2025/849 Annex 2(a); `TEAddress`, Table E.2)
+- Country (Member State) in which the Wallet Provider is registered (CIR 2024/2980 Annex II §2(1)(d); `TEInformationURI` item c), Table E.2)
+- URI to terms and conditions (CIR 2024/2980 Annex II §2(1)(g); `TEInformationURI` item a), Table E.2)
+- Statement whether the Wallet Provider is a QTSP (WE BUILD item; no Annex E component)
+- Statement whether the Wallet Provider is a single-person company (WE BUILD item; no Annex E component)
 
 *About each Wallet Solution:*
-- Statement whether the solution is an EUDI Wallet for natural persons or a European Business Wallet for legal persons
-- Name of the Wallet Solution
-- URI to the Wallet Solution
-- URI of the Wallet Solution's status list entry (optional)
-- Details on associated body, if applicable
-- X.509 certificate signing request (required for issuance of the wallet solution certificate; certificate profile and issuance process: [Task 3 - X.509 PKI with ETSI Alignments](../../task3-x509-pki-etsi/README.md), [ETSI EN 319 412-6](https://www.etsi.org/deliver/etsi_en/319400_319499/31941206/01.00.00_20/en_31941206v010000c.pdf) section 5; Trusted List entry includes the issued certificate per [ETSI TS 119 602](https://www.etsi.org/deliver/etsi_ts/119600_119699/119602/01.01.01_60/ts_119602v010101p.pdf))
-- Unique reference identifier of the wallet solution (optional; [MVP+] per CIR 2025/849 Annex 2(a))
+- Statement whether the solution is an EUDI Wallet for natural persons or a European Business Wallet for legal persons (WE BUILD item; no Annex E component)
+- Name of the Wallet Solution (CIR 2024/2980 Annex II §2(1)(i), CIR 2025/849 Annex 2(a); `ServiceName`, Table E.3)
+- URI to the Wallet Solution (CIR 2024/2980 Annex II §2(1)(f), where applicable; `TEInformationURI` item b), Table E.2)
+- URI of the Wallet Solution's status list entry (optional) (ARF Topic 31 WPNot_02 point 5; no Annex E component)
+- Details on associated body, if applicable (CIR 2024/2980 Annex II §2(1)(c); `OtherAssociatedBody` extension, Table E.2)
+- X.509 certificate signing request (required for issuance of the wallet solution certificate; certificate profile and issuance process: [Task 3 - X.509 PKI with ETSI Alignments](../../task3-x509-pki-etsi/README.md), [ETSI EN 319 412-6](https://www.etsi.org/deliver/etsi_en/319400_319499/31941206/01.00.00_20/en_31941206v010000c.pdf) section 5; Trusted List entry includes the issued certificate per [ETSI TS 119 602](https://www.etsi.org/deliver/etsi_ts/119600_119699/119602/01.01.01_60/ts_119602v010101p.pdf)) (CIR 2024/2980 Annex II §2(1)(h); `ServiceDigitalIdentity`, Table E.3)
+- Unique reference identifier of the wallet solution (optional; [MVP+] per CIR 2025/849 Annex 2(a) and CIR 2024/2980 Annex II §2(1)(i)). The Trusted List carries it as `ServiceUniqueIdentifier` (Table E.3); without it the list says `not provided` ([MVP]: `not available`). See [ETSI Trusted Lists Implementation Profile](../../task3-x509-pki-etsi/etsi_trusted_lists_implementation_profile.md) §7.2.
 
 ## Main Flow
 

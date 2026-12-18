@@ -737,6 +737,47 @@ python -m jsonschema lote.json lote-schema.json
 - Next update maximum: 6 months
 - Signature: Compact JAdES Baseline B
 
+#### ServiceUniqueIdentifier value (WE BUILD)
+
+Annex E uses `ServiceUniqueIdentifier` for the reference number of the wallet solution that the Commission publishes in the Official Journal (Article 5d of Regulation (EU) No 910/2014). The Trusted List Provider takes the value from the Wallet Provider's onboarding data ([UC-03, Data to be provided](../task1-use-cases/subtask1-1-onboarding/wallet-provider-onboarding.md)). It does not query a registry for it; registry integration is out of scope ([LoTL automation](../task4-trust-infrastructure-api/lotl-automation-and-tl-integration.md) §1).
+
+| Situation | `ServiceUniqueIdentifier` value |
+|-----------|---------------------------------|
+| [MVP] Pilot: no Official Journal reference exists for any wallet solution yet | `not available` |
+| [MVP+] The onboarding data holds the unique reference of the wallet solution (CIR 2025/849 Annex 2(a)) | That reference |
+| [MVP+] The onboarding data holds no reference | `not provided` |
+
+Every wallet solution service carries the extension, so the list meets the Annex E requirement that it is used. `not available` and `not provided` are WE BUILD placeholders, not URIs as clause 6.6.9.1 requires. They are replaced by the reference once it exists.
+
+#### Normative sources of the published wallet information
+
+Two lists publish information about wallet solutions:
+
+- The **list of certified European Digital Identity Wallets**. The Commission publishes it in the Official Journal and keeps it in machine-readable form ([Regulation (EU) No 910/2014](https://eur-lex.europa.eu/eli/reg/2014/910/oj) Art. 5d(3)). Member States submit its content as set out in [CIR (EU) 2025/849](https://eur-lex.europa.eu/eli/reg_impl/2025/849/oj).
+- The **Wallet Providers List** (`EUWalletProvidersList`). The Commission compiles and publishes it ([CIR (EU) 2024/2980](https://eur-lex.europa.eu/eli/reg_impl/2024/2980/oj) Art. 5(2)) in the format of ETSI TS 119 602 Annex E ([ARF Topic 31](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#WPNot_05), WPNot_05). The WE BUILD pilot list follows this profile.
+
+The two lists share the wallet solution's name and reference number: the Wallet Providers List carries the reference number under which the Commission publishes the solution pursuant to Art. 5d.
+
+The table maps each item of the Wallet Providers List to its sources. Where an item has a name in [issue #69](https://github.com/webuild-consortium/wp4-trust-group/issues/69), the name is given in brackets. Sources and versions: Regulation (EU) No 910/2014 as amended by Regulation (EU) 2024/1183; CIR (EU) 2024/2980 Art. 5 and Annex II §2; CIR (EU) 2025/849 Art. 3 and Annex; [ARF v3.0.0](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/) Annex 2, Topic 31; [EC TS02](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts2-notification-publication-provider-information.md) v1.0.1; ETSI TS 119 602 V1.1.1 Annex E. "—" means the source has no matching item.
+
+| Published item | TS 119 602 Annex E component | eIDAS and implementing acts | ARF Topic 31 | EC TS02 | WE BUILD |
+|----------------|------------------------------|-----------------------------|--------------|---------|----------|
+| Location of the list (`ListOfCertifiedWalletsURL`) | Table E.1: `DistributionPoints` (6.3.16), `SchemeInformationURI` (6.3.7), `PointersToOtherLoTE` with a pointer to the list itself (6.3.13) | CIR 2024/2980 Art. 5(2) and 5(3) (signed or sealed, human-readable website, no authentication, state-of-the-art TLS), Art. 5(4)(b) (the Commission publishes the URL). Art. 5d and CIR 2025/849 name no URL for the list of certified wallets. | TLPub_03, TLPub_04, TLPub_05; TLPub_06 (LoTE locations in the Official Journal) | §3.2 item 3 (web endpoint for the lists) | [MVP] WP4 publishes the list and points to it from the LoTL ([LoTL automation](../task4-trust-infrastructure-api/lotl-automation-and-tl-integration.md)) |
+| QR code of the list (`ListOfCertifiedWalletsQRCode`) | — | — (not found in Art. 5d, CIR 2025/849, CIR 2024/2980, CIR 2024/2977, 2024/2979, 2024/2981, 2024/2982) | — | — | Not published. **Unverified:** no source found |
+| Webpage with information about the provider and the solution (`WalletSolutionInfoPageURL`) | Table E.2: `TEInformationURI` item b) (6.5.4) | CIR 2024/2980 Annex II §2(1)(f), "where applicable". Not in CIR 2025/849. | — | §2.1 `infoURI` | Onboarding item "URI to the Wallet Solution". Annex E holds it once per provider, not per solution. |
+| QR code of the information page (`WalletSolutionInfoPageQRCode`) | — | — (same texts as above) | — | — | Not published. **Unverified:** no source found |
+| Webpage with policies, terms and conditions | Table E.2: `TEInformationURI` item a) (6.5.4) | CIR 2024/2980 Annex II §2(1)(g) | — | §2.2 `policy` | Onboarding item "URI to terms and conditions" |
+| Responsible Member State | Table E.2: `TEInformationURI` item c), `http://uri.etsi.org/19602/ListOfTrustedEntities/WalletProvider/CC` | CIR 2024/2980 Annex II §2(1)(d) | WPNot_02 point 1.i | §2.1 `country` | Onboarding item "Country" |
+| Wallet solution name | Table E.3: `ServiceName` (6.6.2) | CIR 2024/2980 Annex II §2(1)(i); CIR 2025/849 Annex 2(a) | WPNot_02 point 4 | §2.8.8 `walletName` | Onboarding item "Name of the Wallet Solution" |
+| Wallet solution reference (`WalletSolutionID`) | Table E.3: `ServiceUniqueIdentifier` extension (6.6.9) | CIR 2025/849 Annex 2(a) ("unique reference identifier of the wallet solution", submitted by the Member State, Art. 3(1)); CIR 2024/2980 Annex II §2(1)(i) (reference number as published pursuant to Art. 5d); Reg. 910/2014 Art. 5d(3) | WPNot_02 point 4 | §2.8.8 `refNum` | Value rule in [ServiceUniqueIdentifier value](#serviceuniqueidentifier-value-we-build). None of the sources says who assigns the identifier. |
+| Wallet provider name and registration number | Table E.2: `TEName` (6.5.1), `TETradeName` (6.5.2) | CIR 2024/2980 Annex II §2(1)(a), (b); CIR 2025/849 Annex 2(a) | WPNot_02 point 1 | §2.1 `legalPerson` / `naturalPerson`, `identifier` | Onboarding items "Legal name", "Trade name" |
+| Postal address and contact | Table E.2: `TEAddress` (6.5.3) items a) and b) | Contact email and phone: CIR 2024/2980 Annex II §2(1)(e). Address: CIR 2025/849 Annex 2(a). | — | §2.1 `postalAddress`, `email`, `phone` | Onboarding item "Legal address". The form does not ask for contact email and phone. |
+| Body responsible for the solution | Table E.2: `OtherAssociatedBody` extension (6.5.5) | CIR 2024/2980 Annex II §2(1)(c) | — | §2.8.8 `solProvider` | Onboarding item "associated body" |
+| Certificates for wallet unit components | Table E.3: `ServiceDigitalIdentity` (6.6.3) | CIR 2024/2980 Annex II §2(1)(h) | WPNot_02 point 2, WPNot_03, WPNot_04 | §2.2 `x5c` | [MVP] WP4 issues the certificate from the onboarding CSR |
+| Status list for WIAs and KAs | — (Table E.3 defines the service type `WalletSolution/Revocation` but no field for this URL) | — (not in CIR 2024/2980 Annex II §2) | WPNot_02 points 3 and 5, WPNot_03a | — | Onboarding item "status list entry" (optional) |
+| Withdrawn certification | Table E.3: `ServiceStatus` (6.6.4) is not used; the service entry is removed, and the provider entry once no certified solution is left | Reg. 910/2014 Art. 5d(1), (4) to (6); CIR 2025/849 Art. 3(3), Annex 1(c) | GenNot_05 asks for status Invalid instead of removal | — | — |
+| Signature of the list | E.4: compact JAdES Baseline B | CIR 2024/2980 Art. 5(3)(a), Art. 5(4)(c) | WPNot_04 (sealed by the Commission), TLPub_05, TLPub_07 | — | [MVP] signed by WP4 |
+
 ### 7.3 Pub-EAA Providers List (TS 119 602, Annex H)
 
 **Scope**: Annex H defines the LoTE profile for **Pub-EAA Providers** (EC-compiled list). It does **not** define a LoTE type for national non-qualified EAA or QEAA providers. Those providers appear on **TS 119 612** national Trusted Lists (see §7.3.1).
